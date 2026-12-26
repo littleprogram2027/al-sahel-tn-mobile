@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منظومة تنسيق الإداريين - إدارة الساحل التعليمية</title>
+  <style>
+    :root {
+      --navy: #0F2942;
+      --primary: #1E3A5F;
+      --accent: #0F766E;
+      --gold: #B45309;
+      --gold-line: #D4AF37;
+      --danger: #DC2626;
+      --bg-main: #EEF2F6;
+      --bg-card: #FFFFFF;
+      --bg-bar: #E2E8F0;
+      --border: #CBD5E1;
+      --text-dark: #0F172A;
+      --text-muted: #475569;
+      --row-alt: #F8FAFC;
+      --row-sel: #CCFBF1;
+    }
+
+    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+    body {
+      margin: 0;
+      direction: rtl;
+      text-align: right;
+      background: var(--bg-main);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 3px solid var(--gold-line);
+    }
+    .hdr-sub { color: #93C5FD; font-size: 13px; font-weight: bold; }
+    .hdr-title { font-size: 21px; font-weight: bold; margin-top: 2px; }
+    .hdr-badge {
+      background: var(--primary);
+      color: #E2E8F0;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding: 12px 18px 6px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+    .kpi-label { color: var(--text-muted); font-size: 12px; font-weight: bold; }
+    .kpi-val { font-size: 22px; font-weight: bold; margin-top: 4px; }
+
+    .tabs-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 6px 18px 12px;
+    }
+    .tabs-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      border: none;
+      background: #CBD5E1;
+      color: var(--text-dark);
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .tab-panel.active { display: flex; }
+
+    .toolbar {
+      background: var(--bg-bar);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    input, select, textarea {
+      font-size: 13px;
+      padding: 7px 10px;
+      border: 1px solid #94A3B8;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text-dark);
+      text-align: right;
+    }
+
+    button.btn {
+      border: none;
+      color: #fff;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button.btn:hover { opacity: 0.92; }
+    .btn-primary { background: var(--primary); }
+    .btn-accent { background: var(--accent); }
+    .btn-gold { background: var(--gold); }
+    .btn-danger { background: var(--danger); }
+    .btn-slate { background: #475569; }
+
+    .table-wrap { flex: 1; overflow: auto; padding: 12px; }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #fff;
+    }
+    table.data-table th {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 8px;
+      border: 1px solid #1E3A5F;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 8px;
+      border: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    table.data-table tbody tr:nth-child(even) { background: var(--row-alt); }
+    table.data-table tbody tr.selected { background: var(--row-sel); }
+
+    .form-grid-wrap { padding: 20px; background: var(--bg-main); flex: 1; overflow: auto; }
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 18px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-weight: bold; font-size: 13px; }
+    .field.full { grid-column: 1 / -1; }
+
+    .order-box-wrap { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+    #orderText {
+      flex: 1;
+      width: 100%;
+      min-height: 360px;
+      background: #FAFBFD;
+      line-height: 1.7;
+      resize: vertical;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 52px;
+      left: 20px;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 9999;
+    }
+    .toast.show { opacity: 1; }
+
+    .statusbar {
+      background: var(--bg-bar);
+      border-top: 1px solid var(--border);
+      padding: 7px 18px;
+      font-size: 12px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer.dedication {
+      background: var(--navy);
+      color: #FDE68A;
+      text-align: center;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+      border-top: 2px solid var(--gold-line);
+    }
+
+    @media (max-width: 900px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="hdr-sub">محافظة القاهرة  |  مديرية التربية والتعليم  |  إدارة الساحل التعليمية</div>
+      <div class="hdr-title">منظومة تنسيق الإداريين وحركات الندب والنقل</div>
+    </div>
+    <div class="hdr-badge">العام الدراسي 2026 / 2027</div>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-label">إجمالي الحركات</div>
+      <div class="kpi-val" id="kpiAssignments" style="color: var(--primary);">0</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">عدد الموظفين</div>
+      <div class="kpi-val" id="kpiEmployees" style="color: var(--accent);">0</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">المدارس والأقسام</div>
+      <div class="kpi-val" id="kpiSchools" style="color: var(--gold);">0</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">الأوامر المسجلة</div>
+      <div class="kpi-val" id="kpiOrders" style="color: #334155;">0</div>
+    </div>
+  </section>
+
+  <main class="tabs-wrap">
+    <div class="tabs-bar">
+      <button class="tab-btn active" data-tab="emp">📋 الموظفون والحركات</button>
+      <button class="tab-btn" data-tab="assign">➕ إضافة / تسجيل حركة</button>
+      <button class="tab-btn" data-tab="schools">🏫 دليل المدارس والأقسام</button>
+      <button class="tab-btn" data-tab="order">📄 طباعة أمر تنفيذي</button>
+    </div>
+
+    <!-- تبويب الموظفون والحركات -->
+    <section class="tab-panel active" id="panel-emp">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <label for="searchInput" style="font-weight:bold;">🔍 بحث سريع:</label>
+          <input id="searchInput" type="text" placeholder="ابحث بالاسم أو المدرسة أو رقم الأمر..." style="width:270px;" />
+        </div>
+        <div class="toolbar-group">
+          <button class="btn btn-primary" id="btnCopyAssign">📋 نسخ جميع البيانات</button>
+          <button class="btn btn-accent" id="btnExportCsv">📤 تصدير Excel / CSV</button>
+          <button class="btn btn-slate" id="btnImportJson">📥 استيراد JSON</button>
+          <button class="btn btn-gold" id="btnResetSeed">♻️ استعادة البيانات الأصلية</button>
+          <button class="btn btn-danger" id="btnDeleteAssign">🗑 حذف المحدد</button>
+          <input type="file" id="jsonFileInput" accept=".json" style="display:none;" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="assignmentsTable">
+          <thead>
+            <tr>
+              <th>م</th>
+              <th>اسم الموظف</th>
+              <th>الوظيفة الأصلية</th>
+              <th>المدرسة الأصلية</th>
+              <th>أيام</th>
+              <th>الوظيفة المنتدب إليها</th>
+              <th>المدرسة المنتدب إليها</th>
+              <th>أيام</th>
+              <th>رقم الأمر</th>
+              <th>ملاحظات</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- تبويب إضافة حركة -->
+    <section class="tab-panel" id="panel-assign">
+      <div class="form-grid-wrap">
+        <form class="form-card" id="assignmentForm">
+          <h3 style="margin-top:0; color:var(--navy);">تسجيل موظف وحركة ندب أو نقل جديدة</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fName">اسم الموظف:</label>
+              <input id="fName" type="text" required />
+            </div>
+            <div class="field">
+              <label for="fOrderNo">رقم الأمر التنفيذي:</label>
+              <input id="fOrderNo" type="text" />
+            </div>
+            <div class="field">
+              <label for="fOrigJob">الوظيفة الأصلية:</label>
+              <input id="fOrigJob" type="text" />
+            </div>
+            <div class="field">
+              <label for="fOrigSchool">المدرسة الأصلية:</label>
+              <input id="fOrigSchool" type="text" list="schoolsList" />
+            </div>
+            <div class="field">
+              <label for="fOrigDays">أيام العمل الأصلية:</label>
+              <input id="fOrigDays" type="text" />
+            </div>
+            <div class="field">
+              <label for="fDestJob">الوظيفة المنتدب إليها:</label>
+              <input id="fDestJob" type="text" />
+            </div>
+            <div class="field">
+              <label for="fDestSchool">المدرسة المنتدب إليها:</label>
+              <input id="fDestSchool" type="text" list="schoolsList" />
+            </div>
+            <div class="field">
+              <label for="fDestDays">أيام الندب:</label>
+              <input id="fDestDays" type="text" />
+            </div>
+            <div class="field full">
+              <label for="fNotes">ملاحظات:</label>
+              <input id="fNotes" type="text" />
+            </div>
+          </div>
+          <datalist id="schoolsList"></datalist>
+          <div style="margin-top:20px; display:flex; gap:8px; justify-content:flex-start;">
+            <button type="submit" class="btn btn-accent">💾 حفظ الحركة</button>
+            <button type="button" class="btn btn-slate" id="btnClearForm">🧹 تفريغ الحقول</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- تبويب دليل المدارس والأقسام -->
+    <section class="tab-panel" id="panel-schools">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <label for="schoolNameInput" style="font-weight:bold;">اسم المدرسة / القسم:</label>
+          <input id="schoolNameInput" type="text" style="width:270px;" />
+          <label for="schoolTypeSelect" style="font-weight:bold;">النوع:</label>
+          <select id="schoolTypeSelect">
+            <option value="مدرسة">مدرسة</option>
+            <option value="قسم بالإدارة">قسم بالإدارة</option>
+            <option value="إدارة">إدارة</option>
+          </select>
+          <button class="btn btn-accent" id="btnAddSchool">➕ إضافة</button>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn btn-primary" id="btnCopySchools">📋 نسخ جميع البيانات</button>
+          <button class="btn btn-danger" id="btnDeleteSchool">🗑 حذف المحدد</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="schoolsTable">
+          <thead>
+            <tr>
+              <th>م</th>
+              <th>الاسم</th>
+              <th>النوع</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- تبويب طباعة أمر تنفيذي -->
+    <section class="tab-panel" id="panel-order">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <label for="orderFilterInput" style="font-weight:bold;">رقم الأمر التنفيذي:</label>
+          <input id="orderFilterInput" type="text" placeholder="اتركه فارغًا لعرض الكل" style="width:200px;" />
+          <button class="btn btn-primary" id="btnGenerateOrder">📄 توليد الأمر</button>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn btn-gold" id="btnPrintOrder">🖨️ طباعة PDF (مطابق للتصميم الرسمي)</button>
+          <button class="btn btn-accent" id="btnCopyOrder">📋 نسخ النص</button>
+          <button class="btn btn-slate" id="btnSaveTxt">💾 حفظ TXT</button>
+        </div>
+      </div>
+      <div class="order-box-wrap">
+        <textarea id="orderText" readonly></textarea>
+      </div>
+    </section>
+  </main>
+
+  <div class="statusbar">
+    <span id="statusText">جاهز</span>
+    <span>التخزين: localStorage (coordination_sahel_v1)</span>
+  </div>
+
+  <footer class="dedication">
+    إهداء من يوسف ياسر الكفافي
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "coordination_sahel_v1";
+
+    const EMBEDDED_SEED_DATA = {
+      schools: [
+        { id: 22, type: "قسم بالإدارة", name: "قسم التعيينات" },
+        { id: 21, type: "قسم بالإدارة", name: "قسم الجزاءات" },
+        { id: 25, type: "قسم بالإدارة", name: "قسم الكسب غير المشروع" },
+        { id: 27, type: "قسم بالإدارة", name: "قسم الماهيات" },
+        { id: 28, type: "قسم بالإدارة", name: "قسم المخازن والمشتريات" },
+        { id: 24, type: "قسم بالإدارة", name: "قسم المعاشات" },
+        { id: 23, type: "قسم بالإدارة", name: "قسم انهاء الخدمة" },
+        { id: 20, type: "قسم بالإدارة", name: "قسم رصيد الاجازات" },
+        { id: 26, type: "قسم بالإدارة", name: "قسم معاشات رصد" },
+        { id: 13, type: "مدرسة", name: "مدرسة الامل ب" },
+        { id: 14, type: "مدرسة", name: "مدرسة الامل ع + ث" },
+        { id: 6,  type: "مدرسة", name: "مدرسة الترعة ع بنات" },
+        { id: 8,  type: "مدرسة", name: "مدرسة الرشاد" },
+        { id: 5,  type: "مدرسة", name: "مدرسة الزهراء" },
+        { id: 18, type: "مدرسة", name: "مدرسة الساحل" },
+        { id: 10, type: "مدرسة", name: "مدرسة الشهيد هشام صفوت" },
+        { id: 7,  type: "مدرسة", name: "مدرسة ام المؤمنين ع" },
+        { id: 1,  type: "مدرسة", name: "مدرسة انصاف سري" },
+        { id: 15, type: "مدرسة", name: "مدرسة جواد حسني" },
+        { id: 12, type: "مدرسة", name: "مدرسة راتب" },
+        { id: 3,  type: "مدرسة", name: "مدرسة شبرا التجارية" },
+        { id: 11, type: "مدرسة", name: "مدرسة شبرا ث بنات" },
+        { id: 4,  type: "مدرسة", name: "مدرسة صلاح الدين ع بنين" },
+        { id: 17, type: "مدرسة", name: "مدرسة عباس العقاد (ا-ت)" },
+        { id: 16, type: "مدرسة", name: "مدرسة عبدالله النديم (ا-ت)" },
+        { id: 9,  type: "مدرسة", name: "مدرسة عمار بن ياسر" },
+        { id: 19, type: "مدرسة", name: "مدرسة ناصر ث بنين" },
+        { id: 2,  type: "مدرسة", name: "مدرسة هدي شعراوي" }
+      ],
+      assignments: [
+        { id: 1,  employee_id: 1,  employee_name: "حسن عفيفي بيومي",      orig_job: "سكرتير",                  orig_school: "مدرسة انصاف سري",          orig_days: "", dest_job: "مسئول رصيد الاجازات",       dest_school: "قسم رصيد الاجازات",       dest_days: "",  order_no: "", notes: "تم تسليم مدرسة صلاح الدين ع بنين لتحويلها الي مدرسة يابانية" },
+        { id: 2,  employee_id: 1,  employee_name: "حسن عفيفي بيومي",      orig_job: "سكرتير",                  orig_school: "مدرسة هدي شعراوي",         orig_days: "", dest_job: "",                          dest_school: "",                          dest_days: "",  order_no: "", notes: "تم تسليم مدرسة صلاح الدين ع بنين لتحويلها الي مدرسة يابانية" },
+        { id: 3,  employee_id: 1,  employee_name: "حسن عفيفي بيومي",      orig_job: "سكرتير",                  orig_school: "مدرسة شبرا التجارية",       orig_days: "", dest_job: "",                          dest_school: "",                          dest_days: "",  order_no: "", notes: "تم تسليم مدرسة صلاح الدين ع بنين لتحويلها الي مدرسة يابانية" },
+        { id: 4,  employee_id: 1,  employee_name: "حسن عفيفي بيومي",      orig_job: "سكرتير",                  orig_school: "مدرسة صلاح الدين ع بنين",   orig_days: "", dest_job: "مسئول رصيد الاجازات",       dest_school: "قسم رصيد الاجازات",       dest_days: "",  order_no: "", notes: "تم تسليم مدرسة صلاح الدين ع بنين لتحويلها الي مدرسة يابانية" },
+        { id: 5,  employee_id: 2,  employee_name: "امال محمد متولي",       orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة الزهراء",            orig_days: "", dest_job: "جزاءات",                     dest_school: "قسم الجزاءات",             dest_days: "",  order_no: "", notes: "" },
+        { id: 6,  employee_id: 2,  employee_name: "امال محمد متولي",       orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة الترعة ع بنات",      orig_days: "", dest_job: "سكرتير + امين توريدات",     dest_school: "مدرسة الترعة ع بنات",      dest_days: "",  order_no: "", notes: "" },
+        { id: 7,  employee_id: 2,  employee_name: "امال محمد متولي",       orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة ام المؤمنين ع",       orig_days: "", dest_job: "",                          dest_school: "",                          dest_days: "",  order_no: "", notes: "" },
+        { id: 8,  employee_id: 2,  employee_name: "امال محمد متولي",       orig_job: "جزاءات",                   orig_school: "قسم الجزاءات",             orig_days: "", dest_job: "",                          dest_school: "",                          dest_days: "",  order_no: "", notes: "" },
+        { id: 9,  employee_id: 3,  employee_name: "هبه سعيد محمود",       orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة الرشاد",             orig_days: "", dest_job: "مسئول قسم التعيينات",       dest_school: "قسم التعيينات",            dest_days: "",  order_no: "", notes: "" },
+        { id: 10, employee_id: 3,  employee_name: "هبه سعيد محمود",       orig_job: "تعينات",                   orig_school: "قسم التعيينات",            orig_days: "", dest_job: "مسئول انهاء الخدمة",         dest_school: "قسم انهاء الخدمة",          dest_days: "",  order_no: "", notes: "" },
+        { id: 11, employee_id: 4,  employee_name: "هالة عبد العزيز حسين",  orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة عمار بن ياسر",       orig_days: "", dest_job: "يسند لها",                   dest_school: "مدرسة شبرا ث بنات",        dest_days: "",  order_no: "", notes: "يسند لها مدرسة شبرا ث بنات ومدرسة الرشاد" },
+        { id: 12, employee_id: 4,  employee_name: "هالة عبد العزيز حسين",  orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة الشهيد هشام صفوت",   orig_days: "", dest_job: "سكرتير + امين توريدات",     dest_school: "مدرسة الشهيد هشام صفوت",   dest_days: "",  order_no: "", notes: "يسند لها مدرسة شبرا ث بنات ومدرسة الرشاد" },
+        { id: 13, employee_id: 4,  employee_name: "هالة عبد العزيز حسين",  orig_job: "",                        orig_school: "",                          orig_days: "", dest_job: "يسند لها",                   dest_school: "مدرسة شبرا ث بنات",        dest_days: "",  order_no: "", notes: "يسند لها مدرسة شبرا ث بنات ومدرسة الرشاد" },
+        { id: 14, employee_id: 4,  employee_name: "هالة عبد العزيز حسين",  orig_job: "",                        orig_school: "",                          orig_days: "", dest_job: "يسند لها",                   dest_school: "مدرسة الرشاد",             dest_days: "",  order_no: "", notes: "يسند لها مدرسة شبرا ث بنات ومدرسة الرشاد" },
+        { id: 15, employee_id: 5,  employee_name: "ايمن حسين محمد",       orig_job: "مسئول قسم المعاشات",      orig_school: "قسم المعاشات",             orig_days: "", dest_job: "مسئول قسم المعاشات",        dest_school: "قسم المعاشات",             dest_days: "",  order_no: "", notes: "يسند له مسئول قسم الكسب غير المشروع بجانب عمله" },
+        { id: 16, employee_id: 5,  employee_name: "ايمن حسين محمد",       orig_job: "",                        orig_school: "",                          orig_days: "", dest_job: "مسئول قسم الكسب غير المشروع", dest_school: "قسم الكسب غير المشروع",     dest_days: "",  order_no: "", notes: "يسند له مسئول قسم الكسب غير المشروع بجانب عمله" },
+        { id: 17, employee_id: 6,  employee_name: "كريمة سيد سعد",         orig_job: "",                        orig_school: "غير محدد بالكشف",           orig_days: "", dest_job: "امينة توريدات",              dest_school: "مدرسة راتب",               dest_days: "",  order_no: "", notes: "يسند لها امينة توريدات مدرسة راتب" },
+        { id: 18, employee_id: 7,  employee_name: "رحاب كمال",             orig_job: "",                        orig_school: "غير محدد بالكشف",           orig_days: "", dest_job: "امينة توريدات",              dest_school: "مدرسة الزهراء",            dest_days: "",  order_no: "", notes: "يسند لها امينة توريدات مدرسة الزهراء ومسئول قسم معاشات رصد" },
+        { id: 19, employee_id: 7,  employee_name: "رحاب كمال",             orig_job: "",                        orig_school: "",                          orig_days: "", dest_job: "مسئول قسم معاشات رصد",       dest_school: "قسم معاشات رصد",           dest_days: "",  order_no: "", notes: "يسند لها امينة توريدات مدرسة الزهراء ومسئول قسم معاشات رصد" },
+        { id: 20, employee_id: 8,  employee_name: "سعاد محمد عبد النعيم",  orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة الامل ب",             orig_days: "", dest_job: "سكرتيرة",                   dest_school: "مدرسة هدي شعراوي",         dest_days: "",  order_no: "", notes: "يسند لها سكرتيرة مدرسة هدي شعراوي" },
+        { id: 21, employee_id: 8,  employee_name: "سعاد محمد عبد النعيم",  orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة الامل ع + ث",        orig_days: "", dest_job: "",                          dest_school: "",                          dest_days: "",  order_no: "", notes: "يسند لها سكرتيرة مدرسة هدي شعراوي" },
+        { id: 22, employee_id: 9,  employee_name: "نصرة راغب معوض",        orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة جواد حسني",           orig_days: "", dest_job: "سكرتير + امين توريدات",     dest_school: "مدرسة جواد حسني",           dest_days: "",  order_no: "", notes: "كاتب بقسم الماهيات (3 أيام)" },
+        { id: 23, employee_id: 9,  employee_name: "نصرة راغب معوض",        orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة عبدالله النديم (ا-ت)", orig_days: "", dest_job: "امين توريدات",               dest_school: "مدرسة عباس العقاد",         dest_days: "",  order_no: "", notes: "كاتب بقسم الماهيات (3 أيام)" },
+        { id: 24, employee_id: 9,  employee_name: "نصرة راغب معوض",        orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة عباس العقاد (ا-ت)",  orig_days: "", dest_job: "كاتب بقسم الماهيات",         dest_school: "قسم الماهيات",              dest_days: "3", order_no: "", notes: "كاتب بقسم الماهيات (3 أيام)" },
+        { id: 25, employee_id: 10, employee_name: "نوال عبده موسي",        orig_job: "امين توريدات",             orig_school: "مدرسة الساحل",              orig_days: "", dest_job: "كاتب بالمخازن + امين توريدات", dest_school: "قسم المخازن والمشتريات", dest_days: "",  order_no: "", notes: "" },
+        { id: 26, employee_id: 10, employee_name: "نوال عبده موسي",        orig_job: "امين توريدات",             orig_school: "مدرسة ناصر ث بنين",        orig_days: "", dest_job: "",                          dest_school: "",                          dest_days: "",  order_no: "", notes: "" },
+        { id: 27, employee_id: 11, employee_name: "دعاء يحيي محمد",        orig_job: "",                        orig_school: "غير محدد بالكشف",           orig_days: "", dest_job: "امين توريدات",              dest_school: "مدرسة الساحل",              dest_days: "",  order_no: "", notes: "يسند لها امين توريدات مدرسة الساحل" },
+        { id: 29, employee_id: 11, employee_name: "دعاء يحيي محمد",        orig_job: "",                        orig_school: "غير محدد بالكشف",           orig_days: "", dest_job: "أمين توريدات",               dest_school: "مدرسة الساحل",              dest_days: "",  order_no: "", notes: "يسند لها امين توريدات مدرسة الساحل" }
+      ],
+      approvals: [
+        { order: 1, title: "مدير الشئون المالية والإدارية", label: "" },
+        { order: 2, title: "مدير عام الإدارة", label: "يعتمد ،،،" }
+      ]
+    };
+
+    function cloneSeed() {
+      return JSON.parse(JSON.stringify(EMBEDDED_SEED_DATA));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneSeed();
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.assignments) || !Array.isArray(parsed.schools)) return cloneSeed();
+        return parsed;
+      } catch {
+        return cloneSeed();
+      }
+    }
+
+    let state = loadState();
+    let selectedAssignId = null;
+    let selectedSchoolId = null;
+    let currentFilteredAssignments = [];
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function nextId(arr) {
+      return arr.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1;
+    }
+
+    function escapeHtml(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+    function escapeAttr(v) {
+      return escapeHtml(v).replace(/"/g, "&quot;");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function refreshKPIs() {
+      const uniqueEmployees = new Set(state.assignments.map(a => (a.employee_name || "").trim()).filter(Boolean));
+      const uniqueOrders = new Set(state.assignments.map(a => (a.order_no || "").trim()).filter(Boolean));
+      document.getElementById("kpiAssignments").textContent = state.assignments.length;
+      document.getElementById("kpiEmployees").textContent = uniqueEmployees.size;
+      document.getElementById("kpiSchools").textContent = state.schools.length;
+      document.getElementById("kpiOrders").textContent = uniqueOrders.size;
+    }
+
+    function refreshSchoolsDatalist() {
+      document.getElementById("schoolsList").innerHTML = state.schools
+        .map(s => `<option value="${escapeAttr(s.name)}"></option>`).join("");
+    }
+
+    function renderAssignments() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const rows = state.assignments
+        .filter(a => !q || [a.employee_name, a.orig_school, a.dest_school, a.order_no, a.notes, a.orig_job, a.dest_job]
+          .some(x => String(x || "").toLowerCase().includes(q)))
+        .sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0));
+
+      currentFilteredAssignments = rows;
+      const tbody = document.querySelector("#assignmentsTable tbody");
+      tbody.innerHTML = rows.map(a => `
+        <tr data-id="${a.id}" class="${a.id === selectedAssignId ? "selected" : ""}">
+          <td style="text-align:center;">${escapeHtml(a.id)}</td>
+          <td style="font-weight:bold;">${escapeHtml(a.employee_name)}</td>
+          <td style="text-align:center;">${escapeHtml(a.orig_job)}</td>
+          <td>${escapeHtml(a.orig_school)}</td>
+          <td style="text-align:center;">${escapeHtml(a.orig_days)}</td>
+          <td style="text-align:center;">${escapeHtml(a.dest_job)}</td>
+          <td>${escapeHtml(a.dest_school)}</td>
+          <td style="text-align:center;">${escapeHtml(a.dest_days)}</td>
+          <td style="text-align:center;">${escapeHtml(a.order_no)}</td>
+          <td>${escapeHtml(a.notes)}</td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("tr").forEach(tr => {
+        tr.addEventListener("click", () => {
+          selectedAssignId = Number(tr.dataset.id);
+          renderAssignments();
+        });
+      });
+
+      document.getElementById("statusText").textContent =
+        `عدد الحركات المعروضة: ${rows.length} من أصل ${state.assignments.length}`;
+    }
+
+    function renderSchools() {
+      const sorted = [...state.schools].sort((a, b) =>
+        String(a.name || "").localeCompare(String(b.name || ""), "ar")
+      );
+      const tbody = document.querySelector("#schoolsTable tbody");
+      tbody.innerHTML = sorted.map(s => `
+        <tr data-id="${s.id}" class="${s.id === selectedSchoolId ? "selected" : ""}">
+          <td style="text-align:center;">${escapeHtml(s.id)}</td>
+          <td style="font-weight:bold;">${escapeHtml(s.name)}</td>
+          <td style="text-align:center;">${escapeHtml(s.type)}</td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("tr").forEach(tr => {
+        tr.addEventListener("click", () => {
+          selectedSchoolId = Number(tr.dataset.id);
+          renderSchools();
+        });
+      });
+    }
+
+    function renderAll() {
+      refreshKPIs();
+      refreshSchoolsDatalist();
+      renderAssignments();
+      renderSchools();
+    }
+
+    function copyTSV(headers, rows) {
+      if (!rows.length) return showToast("لا توجد بيانات لنسخها.");
+      const clean = v => String(v ?? "").replace(/[\t\r\n]+/g, " ").trim();
+      const text = [headers.join("\t"), ...rows.map(r => r.map(clean).join("\t"))].join("\n");
+      navigator.clipboard?.writeText(text).catch(() => {});
+      showToast(`تم نسخ ${rows.length} سجلًا بنجاح.`);
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderAssignments);
+
+    document.getElementById("btnCopyAssign").addEventListener("click", () => {
+      const headers = ["م", "اسم الموظف", "الوظيفة الأصلية", "المدرسة الأصلية", "أيام", "الوظيفة المنتدب إليها", "المدرسة المنتدب إليها", "أيام", "رقم الأمر", "ملاحظات"];
+      const rows = currentFilteredAssignments.map(a => [a.id, a.employee_name, a.orig_job, a.orig_school, a.orig_days, a.dest_job, a.dest_school, a.dest_days, a.order_no, a.notes]);
+      copyTSV(headers, rows);
+    });
+
+    document.getElementById("btnCopySchools").addEventListener("click", () => {
+      const headers = ["م", "الاسم", "النوع"];
+      const rows = [...state.schools].sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "ar"))
+        .map(s => [s.id, s.name, s.type]);
+      copyTSV(headers, rows);
+    });
+
+    document.getElementById("btnDeleteAssign").addEventListener("click", () => {
+      if (!selectedAssignId) return showToast("اختر حركة أولًا لحذفها.");
+      state.assignments = state.assignments.filter(a => a.id !== selectedAssignId);
+      selectedAssignId = null;
+      saveState();
+      renderAll();
+      showToast("تم حذف الحركة.");
+    });
+
+    document.getElementById("assignmentForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("fName").value.trim();
+      if (!name) return;
+      const origSchool = document.getElementById("fOrigSchool").value.trim();
+      const destSchool = document.getElementById("fDestSchool").value.trim();
+      [origSchool, destSchool].forEach(sch => {
+        if (sch && sch !== "غير محدد بالكشف" && !state.schools.some(s => s.name === sch)) {
+          state.schools.push({ id: nextId(state.schools), name: sch, type: "مدرسة" });
+        }
+      });
+      state.assignments.push({
+        id: nextId(state.assignments),
+        employee_id: nextId(state.assignments),
+        employee_name: name,
+        order_no: document.getElementById("fOrderNo").value.trim(),
+        orig_job: document.getElementById("fOrigJob").value.trim(),
+        orig_school: origSchool,
+        orig_days: document.getElementById("fOrigDays").value.trim(),
+        dest_job: document.getElementById("fDestJob").value.trim(),
+        dest_school: destSchool,
+        dest_days: document.getElementById("fDestDays").value.trim(),
+        notes: document.getElementById("fNotes").value.trim()
+      });
+      saveState();
+      e.target.reset();
+      renderAll();
+      showToast("تم حفظ الحركة بنجاح.");
+    });
+
+    document.getElementById("btnClearForm").addEventListener("click", () => {
+      document.getElementById("assignmentForm").reset();
+    });
+
+    document.getElementById("btnAddSchool").addEventListener("click", () => {
+      const name = document.getElementById("schoolNameInput").value.trim();
+      const type = document.getElementById("schoolTypeSelect").value;
+      if (!name) return showToast("أدخل اسم المدرسة أو القسم.");
+      if (state.schools.some(s => s.name === name)) return showToast("هذا الاسم مسجل بالفعل.");
+      state.schools.push({ id: nextId(state.schools), name, type });
+      saveState();
+      document.getElementById("schoolNameInput").value = "";
+      renderAll();
+      showToast("تمت الإضافة.");
+    });
+
+    document.getElementById("btnDeleteSchool").addEventListener("click", () => {
+      if (!selectedSchoolId) return showToast("اختر جهة أولًا.");
+      state.schools = state.schools.filter(s => s.id !== selectedSchoolId);
+      selectedSchoolId = null;
+      saveState();
+      renderAll();
+      showToast("تم الحذف.");
+    });
+
+    document.getElementById("btnExportCsv").addEventListener("click", () => {
+      const headers = ["م", "اسم الموظف", "الوظيفة الأصلية", "المدرسة الأصلية", "أيام", "الوظيفة المنتدب إليها", "المدرسة المنتدب إليها", "أيام", "رقم الأمر", "ملاحظات"];
+      const csvCell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const lines = [headers.map(csvCell).join(",")];
+      state.assignments.forEach(a => lines.push([a.id, a.employee_name, a.orig_job, a.orig_school, a.orig_days, a.dest_job, a.dest_school, a.dest_days, a.order_no, a.notes].map(csvCell).join(",")));
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "حركات_الساحل.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("تم تصدير CSV.");
+    });
+
+    document.getElementById("btnImportJson").addEventListener("click", () => document.getElementById("jsonFileInput").click());
+    document.getElementById("jsonFileInput").addEventListener("change", async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (Array.isArray(data.schools)) {
+          data.schools.forEach(s => {
+            if (s?.name && !state.schools.some(x => x.name === s.name)) {
+              state.schools.push({ id: nextId(state.schools), name: s.name, type: s.type || "مدرسة" });
+            }
+          });
+        }
+        if (Array.isArray(data.assignments)) {
+          data.assignments.forEach(a => {
+            state.assignments.push({
+              id: nextId(state.assignments),
+              employee_id: a.employee_id || nextId(state.assignments),
+              employee_name: a.employee_name || "",
+              orig_job: a.orig_job || "",
+              orig_school: a.orig_school || "",
+              orig_days: a.orig_days || "",
+              dest_job: a.dest_job || "",
+              dest_school: a.dest_school || "",
+              dest_days: a.dest_days || "",
+              order_no: a.order_no || "",
+              notes: a.notes || ""
+            });
+          });
+        }
+        if (Array.isArray(data.approvals) && data.approvals.length) {
+          state.approvals = data.approvals;
+        }
+        saveState();
+        renderAll();
+        showToast("تم استيراد JSON وحفظه.");
+      } catch {
+        showToast("ملف JSON غير صالح.");
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("btnResetSeed").addEventListener("click", () => {
+      state = cloneSeed();
+      selectedAssignId = null;
+      selectedSchoolId = null;
+      saveState();
+      renderAll();
+      showToast("تمت استعادة البيانات الأصلية.");
+    });
+
+    function getGroupedEmployees(orderNoFilter) {
+      const filtered = orderNoFilter
+        ? state.assignments.filter(a => String(a.order_no || "").trim() === orderNoFilter)
+        : state.assignments;
+      const map = new Map();
+      filtered.forEach(a => {
+        const key = `${a.employee_name || ""}__${a.order_no || ""}`;
+        if (!map.has(key)) {
+          map.set(key, { name: a.employee_name || "", order_no: a.order_no || "", notes: a.notes || "", moves: [] });
+        }
+        map.get(key).moves.push([a.orig_job, a.orig_school, a.orig_days, a.dest_job, a.dest_school, a.dest_days]);
+      });
+      return [...map.values()];
+    }
+
+    document.getElementById("btnGenerateOrder").addEventListener("click", () => {
+      const orderNo = document.getElementById("orderFilterInput").value.trim();
+      const emps = getGroupedEmployees(orderNo);
+      const lines = [
+        "محافظة القاهرة - إدارة الساحل التعليمية",
+        "الشئون المالية والإدارية - تنسيق العمال والإداريين والقانونيين",
+        `مستخرج أمر إداري ( تنفيذ حركة ) | رقم الأمر: (${orderNo || "جميع الحركات"})`,
+        "-".repeat(70)
+      ];
+      emps.forEach((emp, i) => {
+        lines.push(`${i + 1}. الموظف: ${emp.name}  |  رقم الأمر: ${emp.order_no || "-"}`);
+        emp.moves.forEach(([oj, osch, od, dj, dsch, dd]) => {
+          lines.push(`   من: ${oj} (${osch} - ${od} أيام)  ←→  إلى: ${dj} (${dsch} - ${dd} أيام)`);
+        });
+        if (emp.notes) lines.push(`   ملاحظات: ${emp.notes}`);
+        lines.push("");
+      });
+      lines.push("على جميع الجهات المختصة تنفيذ هذا الأمر كل فيما يخصه، مع إخلاء طرف المذكور من الجهة المنتدب منها ومباشرته العمل بالجهة المنتدب إليها وفقاً للأيام الموضحة أعلاه.");
+      lines.push("-".repeat(70));
+      (state.approvals || []).forEach(ap => {
+        if (ap.label) lines.push(ap.label);
+        lines.push(`${ap.title} - التوقيع: ........................`);
+      });
+      document.getElementById("orderText").value = lines.join("\n");
+    });
+
+    document.getElementById("btnCopyOrder").addEventListener("click", () => {
+      const val = document.getElementById("orderText").value;
+      if (!val) return showToast("ولّد الأمر أولًا.");
+      navigator.clipboard?.writeText(val).catch(() => {});
+      showToast("تم نسخ نص الأمر.");
+    });
+
+    document.getElementById("btnSaveTxt").addEventListener("click", () => {
+      const val = document.getElementById("orderText").value;
+      if (!val) return showToast("ولّد الأمر أولًا.");
+      const blob = new Blob([val], { type: "text/plain;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "امر_تنفيذي.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnPrintOrder").addEventListener("click", () => {
+      const orderNo = document.getElementById("orderFilterInput").value.trim();
+      const emps = getGroupedEmployees(orderNo);
+      if (!emps.length) return showToast("لا توجد بيانات للطباعة.");
+      const a1 = (state.approvals && state.approvals[1]) || { label: "يعتمد ،،،", title: "مدير عام الإدارة" };
+      const pairs = [];
+      for (let i = 0; i < emps.length; i += 2) pairs.push(emps.slice(i, i + 2));
+
+      const pages = pairs.map(pair => {
+        const cards = pair.map((emp, idx) => {
+          const moves = [...emp.moves];
+          while (moves.length < 5) moves.push(["", "", "", "", "", ""]);
+          const trs = moves.map((m, mIdx) => mIdx === 0
+            ? `<tr>
+                <td rowspan="${moves.length}" class="col-m">${idx + 1}</td>
+                <td rowspan="${moves.length}" class="col-name">${escapeHtml(emp.name)}</td>
+                <td>${escapeHtml(m[0])}</td>
+                <td>${escapeHtml(m[1])}</td>
+                <td class="col-days">${escapeHtml(m[2])}</td>
+                <td>${escapeHtml(m[3])}</td>
+                <td>${escapeHtml(m[4])}</td>
+                <td class="col-days">${escapeHtml(m[5])}</td>
+                <td rowspan="${moves.length}" class="col-notes">${escapeHtml(emp.notes)}</td>
+              </tr>`
+            : `<tr>
+                <td>${escapeHtml(m[0])}</td>
+                <td>${escapeHtml(m[1])}</td>
+                <td class="col-days">${escapeHtml(m[2])}</td>
+                <td>${escapeHtml(m[3])}</td>
+                <td>${escapeHtml(m[4])}</td>
+                <td class="col-days">${escapeHtml(m[5])}</td>
+              </tr>`
+          ).join("");
+
+          return `
+            <div class="order-sheet">
+              <div class="hdr-box">
+                <div class="logo-slot">إدارة الساحل<br/>التعليمية</div>
+                <div class="hdr-text">
+                  <div>محافظة القاهرة</div>
+                  <div>إدارة الساحل التعليمية</div>
+                  <div>الشئون المالية والإدارية</div>
+                  <div>تنسيق العمال والإداريين والقانونيين</div>
+                </div>
+                <div class="logo-slot">الشئون المالية<br/>والإدارية</div>
+              </div>
+
+              <div class="title-bar">مستخرج أمر إداري ( تنفيذ حركة )</div>
+              <div class="meta-bar">
+                رقم الأمر: (&nbsp; ${escapeHtml(emp.order_no || orderNo || "      ")} &nbsp;) &nbsp;|&nbsp; بتاريخ: &nbsp; / &nbsp; / &nbsp; 2026
+              </div>
+
+              <table class="data-tbl">
+                <thead>
+                  <tr>
+                    <th style="width:4%">م</th>
+                    <th style="width:16%">اسم الموظف</th>
+                    <th style="width:13%">الوظيفة الأصلية</th>
+                    <th style="width:16%">المدرسة الأصلية</th>
+                    <th style="width:5%">أيام</th>
+                    <th style="width:13%">الوظيفة المنتدب إليها</th>
+                    <th style="width:16%">المدرسة المنتدب إليها</th>
+                    <th style="width:5%">أيام</th>
+                    <th style="width:12%">ملاحظات</th>
+                  </tr>
+                </thead>
+                <tbody>${trs}</tbody>
+              </table>
+
+              <div class="legal-line">
+                على جميع الجهات المختصة تنفيذ هذا الأمر كل فيما يخصه، مع إخلاء طرف المذكور من الجهة المنتدب منها ومباشرته العمل بالجهة المنتدب إليها وفقاً للأيام الموضحة أعلاه.
+              </div>
+
+              <div class="footer-sigs">
+                <table class="sig-right-tbl">
+                  <tr><td class="sig-title">مدير الشئون المالية والإدارية</td><td>التوقيع : ....................</td></tr>
+                  <tr><td class="sig-title">مدير الموارد البشرية</td><td>التوقيع : ....................</td></tr>
+                  <tr><td class="sig-title">مدير الشئون القانونية</td><td>التوقيع : ....................</td></tr>
+                  <tr><td class="sig-title">الموجه الأول المالي والإداري</td><td>التوقيع : ....................</td></tr>
+                  <tr><td class="sig-title">تنسيق الإداريين والقانونيين</td><td>التوقيع : ....................</td></tr>
+                </table>
+
+                <table class="sig-left-tbl">
+                  <tr><td class="approve-hdr">${escapeHtml(a1.label || "يعتمد ،،،")}</td></tr>
+                  <tr><td class="approve-sub">${escapeHtml(a1.title || "مدير عام الإدارة")}</td></tr>
+                  <tr><td class="approve-space"></td></tr>
+                </table>
+              </div>
+            </div>`;
+        }).join('<hr class="cut">');
+        return `<div class="page">${cards}</div>`;
+      }).join("");
+
+      const win = window.open("", "_blank");
+      win.document.write(`<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<title>مستخرج أمر إداري</title>
+<style>
+  @page { size: A4; margin: 6mm; }
+  * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+  body { margin: 0; padding: 0; background: #fff; direction: rtl; }
+  .page { width: 198mm; min-height: 280mm; margin: 0 auto; padding: 4mm; page-break-after: always; display: flex; flex-direction: column; justify-content: space-between; }
+  .order-sheet { border: 1px solid #1b365d; padding: 6px; height: 132mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .hdr-box { background: #1b365d; color: #fff; border-bottom: 3px solid #d4af37; display: flex; align-items: center; justify-content: space-between; padding: 5px 12px; }
+  .logo-slot { width: 62px; height: 46px; background: #fff; color: #1b365d; border: 1px solid #d4af37; font-size: 9px; font-weight: bold; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.25; }
+  .hdr-text { text-align: center; font-size: 11px; font-weight: bold; line-height: 1.35; }
+  .title-bar { background: #1b365d; color: #fff; text-align: center; font-size: 12px; font-weight: bold; padding: 4px; margin-top: 4px; }
+  .meta-bar { background: #e8eef5; border: 1px solid #1b365d; text-align: center; font-size: 10px; font-weight: bold; padding: 3px; }
+  .data-tbl { width: 100%; border-collapse: collapse; margin-top: 3px; font-size: 9.5px; text-align: center; }
+  .data-tbl th { background: #1b365d; color: #fff; border: 1px solid #0f2942; padding: 4px 2px; }
+  .data-tbl td { border: 1px solid #0f2942; height: 19px; padding: 2px; }
+  .col-m, .col-name, .col-notes, .col-days { font-weight: bold; }
+  .legal-line { text-align: center; font-size: 9.5px; font-weight: bold; padding: 5px 2px; }
+  .footer-sigs { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+  .sig-right-tbl { width: 62%; border-collapse: collapse; font-size: 9.5px; }
+  .sig-right-tbl td { border: 1px solid #0f2942; padding: 3px 6px; text-align: center; font-weight: bold; }
+  .sig-right-tbl .sig-title { background: #e8eef5; width: 46%; }
+  .sig-left-tbl { width: 34%; border-collapse: collapse; border-top: 3px solid #d4af37; font-size: 10px; }
+  .sig-left-tbl td { border: 1px solid #0f2942; text-align: center; font-weight: bold; padding: 3px; }
+  .approve-hdr, .approve-sub { background: #e8eef5; }
+  .approve-space { height: 42px; }
+  .cut { border: none; border-top: 1px dashed #666; margin: 4px 0; }
+</style>
+</head>
+<body>${pages}<script>window.print();<\/script></body>
+</html>`);
+      win.document.close();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
