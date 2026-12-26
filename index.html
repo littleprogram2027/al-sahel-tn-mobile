@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>منظومة تنسيق الإداريين - إدارة الساحل التعليمية</title>
+  <!-- مكتبة قراءة ملفات Excel بصيغة xlsx -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
       --navy: #0F2942;
@@ -138,6 +140,7 @@
     .btn-gold { background: var(--gold); }
     .btn-danger { background: var(--danger); }
     .btn-slate { background: #475569; }
+    .btn-excel { background: #15803D; }
 
     .table-wrap { flex: 1; overflow: auto; padding: 12px; }
     table.data-table {
@@ -284,9 +287,11 @@
         <div class="toolbar-group">
           <button class="btn btn-primary" id="btnCopyAssign">📋 نسخ جميع البيانات</button>
           <button class="btn btn-accent" id="btnExportCsv">📤 تصدير Excel / CSV</button>
+          <button class="btn btn-excel" id="btnImportXlsx">📥 استيراد Excel (xlsx)</button>
           <button class="btn btn-slate" id="btnImportJson">📥 استيراد JSON</button>
           <button class="btn btn-gold" id="btnResetSeed">♻️ استعادة البيانات الأصلية</button>
           <button class="btn btn-danger" id="btnDeleteAssign">🗑 حذف المحدد</button>
+          <input type="file" id="xlsxFileInput" accept=".xlsx,.xls" style="display:none;" />
           <input type="file" id="jsonFileInput" accept=".json" style="display:none;" />
         </div>
       </div>
@@ -730,6 +735,82 @@
       a.click();
       URL.revokeObjectURL(url);
       showToast("تم تصدير CSV.");
+    });
+
+    // استيراد ملف Excel بصيغة xlsx
+    document.getElementById("btnImportXlsx").addEventListener("click", () => {
+      if (typeof XLSX === "undefined") {
+        return showToast("مكتبة Excel غير متاحة حاليًا. تحقق من الاتصال بالإنترنت.");
+      }
+      document.getElementById("xlsxFileInput").click();
+    });
+
+    function normalizeKey(k) {
+      return String(k || "").replace(/\s+/g, " ").trim();
+    }
+
+    function pickField(row, candidates) {
+      for (const [k, v] of Object.entries(row)) {
+        const nk = normalizeKey(k);
+        if (candidates.some(c => nk === c || nk.includes(c))) {
+          return String(v ?? "").trim();
+        }
+      }
+      return "";
+    }
+
+    document.getElementById("xlsxFileInput").addEventListener("change", async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const buf = await file.arrayBuffer();
+        const wb = XLSX.read(buf, { type: "array" });
+        const firstSheet = wb.Sheets[wb.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
+
+        let addedCount = 0;
+        rows.forEach(row => {
+          const empName = pickField(row, ["اسم الموظف", "الموظف", "الاسم"]);
+          if (!empName) return;
+
+          const origJob = pickField(row, ["الوظيفة الأصلية", "وظيفة أصلية"]);
+          const origSchool = pickField(row, ["المدرسة الأصلية", "مدرسة أصلية", "الجهة الأصلية"]);
+          const origDays = pickField(row, ["أيام الأصلية", "أيام العمل الأصلية", "أيام"]);
+          const destJob = pickField(row, ["الوظيفة المنتدب إليها", "وظيفة منتدب"]);
+          const destSchool = pickField(row, ["المدرسة المنتدب إليها", "مدرسة منتدب", "الجهة المنتدب إليها"]);
+          const destDays = pickField(row, ["أيام الندب", "أيام المنتدب"]);
+          const orderNo = pickField(row, ["رقم الأمر", "الأمر"]);
+          const notes = pickField(row, ["ملاحظات", "ملاحظة"]);
+
+          [origSchool, destSchool].forEach(sch => {
+            if (sch && sch !== "غير محدد بالكشف" && !state.schools.some(s => s.name === sch)) {
+              state.schools.push({ id: nextId(state.schools), name: sch, type: "مدرسة" });
+            }
+          });
+
+          state.assignments.push({
+            id: nextId(state.assignments),
+            employee_id: nextId(state.assignments),
+            employee_name: empName,
+            orig_job: origJob,
+            orig_school: origSchool,
+            orig_days: origDays,
+            dest_job: destJob,
+            dest_school: destSchool,
+            dest_days: destDays,
+            order_no: orderNo,
+            notes
+          });
+          addedCount++;
+        });
+
+        saveState();
+        renderAll();
+        showToast(addedCount ? `تم استيراد ${addedCount} حركة من Excel.` : "لم يتم العثور على صفوف صالحة في ملف xlsx.");
+      } catch {
+        showToast("تعذر قراءة ملف Excel (xlsx).");
+      }
+      e.target.value = "";
     });
 
     document.getElementById("btnImportJson").addEventListener("click", () => document.getElementById("jsonFileInput").click());
