@@ -295,7 +295,6 @@
   </style>
 </head>
 <body>
-  <!-- واجهة البرنامج الرئيسية: شعار الإدارة على اليمين وشعار الشئون المالية والإدارية على اليسار -->
   <header>
     <div class="brand-logo-box" title="إدارة الساحل التعليمية">
       <img class="logo-admin-img" src="logo_admin_right.jpg" alt="لوجو إدارة الساحل التعليمية" />
@@ -312,7 +311,6 @@
     </div>
   </header>
 
-  <!-- شريط موحد يظهر في جميع الواجهات والتبويبات بالشعارين يمينًا ويسارًا -->
   <div class="view-banner">
     <div class="view-banner-logos">
       <div class="mini-logo" title="إدارة الساحل التعليمية">
@@ -355,7 +353,6 @@
       <button class="tab-btn" data-tab="order" data-title="واجهة طباعة أمر تنفيذي">📄 طباعة أمر تنفيذي</button>
     </div>
 
-    <!-- تبويب الموظفون والحركات -->
     <section class="tab-panel active" id="panel-emp">
       <div class="toolbar">
         <div class="toolbar-group">
@@ -369,6 +366,7 @@
           <button class="btn btn-slate" id="btnImportJson">📥 استيراد JSON</button>
           <button class="btn btn-gold" id="btnResetSeed">♻️ استعادة البيانات الأصلية</button>
           <button class="btn btn-danger" id="btnDeleteAssign">🗑 حذف المحدد</button>
+          <button class="btn btn-danger" id="btnClearAllData">🧹 مسح جميع البيانات</button>
           <input type="file" id="xlsxFileInput" accept=".xlsx,.xls" style="display:none;" />
           <input type="file" id="jsonFileInput" accept=".json" style="display:none;" />
         </div>
@@ -394,7 +392,6 @@
       </div>
     </section>
 
-    <!-- تبويب إضافة حركة -->
     <section class="tab-panel" id="panel-assign">
       <div class="form-grid-wrap">
         <form class="form-card" id="assignmentForm">
@@ -446,7 +443,6 @@
       </div>
     </section>
 
-    <!-- تبويب دليل المدارس والأقسام -->
     <section class="tab-panel" id="panel-schools">
       <div class="toolbar">
         <div class="toolbar-group">
@@ -479,7 +475,6 @@
       </div>
     </section>
 
-    <!-- تبويب طباعة أمر تنفيذي -->
     <section class="tab-panel" id="panel-order">
       <div class="toolbar">
         <div class="toolbar-group">
@@ -557,34 +552,45 @@
         { id: 2,  type: "مدرسة", name: "مدرسة هدي شعراوي" }
       ],
       assignments: [
-        { id: 1,  employee_id: 1,  employee_name: "حسن عفيفي بيومي",      orig_job: "سكرتير",                  orig_school: "مدرسة انصاف سري",          orig_days: "", dest_job: "مسئول رصيد الاجازات",       dest_school: "قسم رصيد الاجازات",       dest_days: "",  order_no: "", notes: "تم تسليم مدرسة صلاح الدين ع بنين لتحويلها الي مدرسة يابانية" },
-        { id: 2,  employee_id: 1,  employee_name: "حسن عفيفي بيومي",      orig_job: "سكرتير",                  orig_school: "مدرسة هدي شعراوي",         orig_days: "", dest_job: "",                          dest_school: "",                          dest_days: "",  order_no: "", notes: "تم تسليم مدرسة صلاح الدين ع بنين لتحويلها الي مدرسة يابانية" },
-        { id: 3,  employee_id: 1,  employee_name: "حسن عفيفي بيومي",      orig_job: "سكرتير",                  orig_school: "مدرسة شبرا التجارية",       orig_days: "", dest_job: "",                          dest_school: "",                          dest_days: "",  order_no: "", notes: "تم تسليم مدرسة صلاح الدين ع بنين لتحويلها الي مدرسة يابانية" },
-        { id: 4,  employee_id: 1,  employee_name: "حسن عفيفي بيومي",      orig_job: "سكرتير",                  orig_school: "مدرسة صلاح الدين ع بنين",   orig_days: "", dest_job: "مسئول رصيد الاجازات",       dest_school: "قسم رصيد الاجازات",       dest_days: "",  order_no: "", notes: "تم تسليم مدرسة صلاح الدين ع بنين لتحويلها الي مدرسة يابانية" },
-        { id: 5,  employee_id: 2,  employee_name: "امال محمد متولي",       orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة الزهراء",            orig_days: "", dest_job: "جزاءات",                     dest_school: "قسم الجزاءات",             dest_days: "",  order_no: "", notes: "" },
-        { id: 6,  employee_id: 2,  employee_name: "امال محمد متولي",       orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة الترعة ع بنات",      orig_days: "", dest_job: "سكرتير + امين توريدات",     dest_school: "مدرسة الترعة ع بنات",      dest_days: "",  order_no: "", notes: "" },
-        { id: 7,  employee_id: 2,  employee_name: "امال محمد متولي",       orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة ام المؤمنين ع",       orig_days: "", dest_job: "",                          dest_school: "",                          dest_days: "",  order_no: "", notes: "" },
-        { id: 8,  employee_id: 2,  employee_name: "امال محمد متولي",       orig_job: "جزاءات",                   orig_school: "قسم الجزاءات",             orig_days: "", dest_job: "",                          dest_school: "",                          dest_days: "",  order_no: "", notes: "" },
-        { id: 9,  employee_id: 3,  employee_name: "هبه سعيد محمود",       orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة الرشاد",             orig_days: "", dest_job: "مسئول قسم التعيينات",       dest_school: "قسم التعيينات",            dest_days: "",  order_no: "", notes: "" },
-        { id: 10, employee_id: 3,  employee_name: "هبه سعيد محمود",       orig_job: "تعينات",                   orig_school: "قسم التعيينات",            orig_days: "", dest_job: "مسئول انهاء الخدمة",         dest_school: "قسم انهاء الخدمة",          dest_days: "",  order_no: "", notes: "" },
-        { id: 11, employee_id: 4,  employee_name: "هالة عبد العزيز حسين",  orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة عمار بن ياسر",       orig_days: "", dest_job: "يسند لها",                   dest_school: "مدرسة شبرا ث بنات",        dest_days: "",  order_no: "", notes: "يسند لها مدرسة شبرا ث بنات ومدرسة الرشاد" },
-        { id: 12, employee_id: 4,  employee_name: "هالة عبد العزيز حسين",  orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة الشهيد هشام صفوت",   orig_days: "", dest_job: "سكرتير + امين توريدات",     dest_school: "مدرسة الشهيد هشام صفوت",   dest_days: "",  order_no: "", notes: "يسند لها مدرسة شبرا ث بنات ومدرسة الرشاد" },
-        { id: 13, employee_id: 4,  employee_name: "هالة عبد العزيز حسين",  orig_job: "",                        orig_school: "",                          orig_days: "", dest_job: "يسند لها",                   dest_school: "مدرسة شبرا ث بنات",        dest_days: "",  order_no: "", notes: "يسند لها مدرسة شبرا ث بنات ومدرسة الرشاد" },
-        { id: 14, employee_id: 4,  employee_name: "هالة عبد العزيز حسين",  orig_job: "",                        orig_school: "",                          orig_days: "", dest_job: "يسند لها",                   dest_school: "مدرسة الرشاد",             dest_days: "",  order_no: "", notes: "يسند لها مدرسة شبرا ث بنات ومدرسة الرشاد" },
-        { id: 15, employee_id: 5,  employee_name: "ايمن حسين محمد",       orig_job: "مسئول قسم المعاشات",      orig_school: "قسم المعاشات",             orig_days: "", dest_job: "مسئول قسم المعاشات",        dest_school: "قسم المعاشات",             dest_days: "",  order_no: "", notes: "يسند له مسئول قسم الكسب غير المشروع بجانب عمله" },
-        { id: 16, employee_id: 5,  employee_name: "ايمن حسين محمد",       orig_job: "",                        orig_school: "",                          orig_days: "", dest_job: "مسئول قسم الكسب غير المشروع", dest_school: "قسم الكسب غير المشروع",     dest_days: "",  order_no: "", notes: "يسند له مسئول قسم الكسب غير المشروع بجانب عمله" },
-        { id: 17, employee_id: 6,  employee_name: "كريمة سيد سعد",         orig_job: "",                        orig_school: "غير محدد بالكشف",           orig_days: "", dest_job: "امينة توريدات",              dest_school: "مدرسة راتب",               dest_days: "",  order_no: "", notes: "يسند لها امينة توريدات مدرسة راتب" },
-        { id: 18, employee_id: 7,  employee_name: "رحاب كمال",             orig_job: "",                        orig_school: "غير محدد بالكشف",           orig_days: "", dest_job: "امينة توريدات",              dest_school: "مدرسة الزهراء",            dest_days: "",  order_no: "", notes: "يسند لها امينة توريدات مدرسة الزهراء ومسئول قسم معاشات رصد" },
-        { id: 19, employee_id: 7,  employee_name: "رحاب كمال",             orig_job: "",                        orig_school: "",                          orig_days: "", dest_job: "مسئول قسم معاشات رصد",       dest_school: "قسم معاشات رصد",           dest_days: "",  order_no: "", notes: "يسند لها امينة توريدات مدرسة الزهراء ومسئول قسم معاشات رصد" },
-        { id: 20, employee_id: 8,  employee_name: "سعاد محمد عبد النعيم",  orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة الامل ب",             orig_days: "", dest_job: "سكرتيرة",                   dest_school: "مدرسة هدي شعراوي",         dest_days: "",  order_no: "", notes: "يسند لها سكرتيرة مدرسة هدي شعراوي" },
-        { id: 21, employee_id: 8,  employee_name: "سعاد محمد عبد النعيم",  orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة الامل ع + ث",        orig_days: "", dest_job: "",                          dest_school: "",                          dest_days: "",  order_no: "", notes: "يسند لها سكرتيرة مدرسة هدي شعراوي" },
-        { id: 22, employee_id: 9,  employee_name: "نصرة راغب معوض",        orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة جواد حسني",           orig_days: "", dest_job: "سكرتير + امين توريدات",     dest_school: "مدرسة جواد حسني",           dest_days: "",  order_no: "", notes: "كاتب بقسم الماهيات (3 أيام)" },
-        { id: 23, employee_id: 9,  employee_name: "نصرة راغب معوض",        orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة عبدالله النديم (ا-ت)", orig_days: "", dest_job: "امين توريدات",               dest_school: "مدرسة عباس العقاد",         dest_days: "",  order_no: "", notes: "كاتب بقسم الماهيات (3 أيام)" },
-        { id: 24, employee_id: 9,  employee_name: "نصرة راغب معوض",        orig_job: "سكرتير + امين توريدات",   orig_school: "مدرسة عباس العقاد (ا-ت)",  orig_days: "", dest_job: "كاتب بقسم الماهيات",         dest_school: "قسم الماهيات",              dest_days: "3", order_no: "", notes: "كاتب بقسم الماهيات (3 أيام)" },
-        { id: 25, employee_id: 10, employee_name: "نوال عبده موسي",        orig_job: "امين توريدات",             orig_school: "مدرسة الساحل",              orig_days: "", dest_job: "كاتب بالمخازن + امين توريدات", dest_school: "قسم المخازن والمشتريات", dest_days: "",  order_no: "", notes: "" },
-        { id: 26, employee_id: 10, employee_name: "نوال عبده موسي",        orig_job: "امين توريدات",             orig_school: "مدرسة ناصر ث بنين",        orig_days: "", dest_job: "",                          dest_school: "",                          dest_days: "",  order_no: "", notes: "" },
-        { id: 27, employee_id: 11, employee_name: "دعاء يحيي محمد",        orig_job: "",                        orig_school: "غير محدد بالكشف",           orig_days: "", dest_job: "امين توريدات",              dest_school: "مدرسة الساحل",              dest_days: "",  order_no: "", notes: "يسند لها امين توريدات مدرسة الساحل" },
-        { id: 29, employee_id: 11, employee_name: "دعاء يحيي محمد",        orig_job: "",                        orig_school: "غير محدد بالكشف",           orig_days: "", dest_job: "أمين توريدات",               dest_school: "مدرسة الساحل",              dest_days: "",  order_no: "", notes: "يسند لها امين توريدات مدرسة الساحل" }
+        { id: 1,  employee_id: 1,  employee_name: "حسن بيومي عفيفي", orig_job: "سكرتير", orig_school: "مدرسة انصاف سري", orig_days: "الاحد", dest_job: "سكرتير", dest_school: "مدرسة انصاف سري", dest_days: "الاحد", order_no: "", notes: "" },
+        { id: 2,  employee_id: 1,  employee_name: "حسن بيومي عفيفي", orig_job: "سكرتير", orig_school: "مدرسة هدي شعراوي", orig_days: "الثلاثاء", dest_job: "سكرتير", dest_school: "قسم رصيد الاجازات بالديوان", dest_days: "الاثنين + الثلاثاء", order_no: "", notes: "" },
+        { id: 3,  employee_id: 1,  employee_name: "حسن بيومي عفيفي", orig_job: "سكرتير", orig_school: "مدرسة شبرا التجارية", orig_days: "الأربعاء + الخميس", dest_job: "سكرتير", dest_school: "مدرسة هدي شعراوي", dest_days: "الأربعاء", order_no: "", notes: "" },
+        { id: 4,  employee_id: 1,  employee_name: "حسن بيومي عفيفي", orig_job: "سكرتير", orig_school: "مدرسة صلاح الدين ع بنين", orig_days: "الاثنين", dest_job: "مسئول رصيد الاجازات", dest_school: "مدرسة شبرا التجارية", dest_days: "الخميس", order_no: "", notes: "" },
+        { id: 5,  employee_id: 2,  employee_name: "امال محمد متولي", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة الزهراء", orig_days: "الاحد + الاثنين", dest_job: "كاتب", dest_school: "قسم الجزاءات بالديوان", dest_days: "الاحد + الاثنين + الثلاثاء + الأربعاء", order_no: "", notes: "" },
+        { id: 6,  employee_id: 2,  employee_name: "امال محمد متولي", orig_job: "كاتب", orig_school: "قسم الجزاءات بالديوان", orig_days: "الثلاثاء + الأربعاء", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة أم المؤمنين الإعدادية بنات", dest_days: "الخميس", order_no: "", notes: "" },
+        { id: 7,  employee_id: 2,  employee_name: "امال محمد متولي", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة أم المؤمنين الإعدادية بنات", orig_days: "الخميس", dest_job: "", dest_school: "", dest_days: "", order_no: "", notes: "" },
+        { id: 8,  employee_id: 3,  employee_name: "هبه سعيد محمود", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة الرشاد", orig_days: "الاحد + الاثنين", dest_job: "مسئول قسم التعيينات", dest_school: "قسم التعيينات بالديوان", dest_days: "الاحد + الاثنين + الثلاثاء", order_no: "", notes: "" },
+        { id: 9,  employee_id: 3,  employee_name: "هبه سعيد محمود", orig_job: "مسئول قسم التعيينات", orig_school: "قسم التعيينات بالديوان", orig_days: "الثلاثاء + الأربعاء + الخميس", dest_job: "مسئول انهاء الخدمة", dest_school: "قسم انهاء الخدمة بالديوان", dest_days: "الأربعاء + الخميس", order_no: "", notes: "" },
+        { id: 10, employee_id: 4,  employee_name: "هالة عبد العزيز حسين", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة عمار بن ياسر الرسمية لغات", orig_days: "الاحد + الاثنين + الثلاثاء", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة عمار بن ياسر الرسمية لغات", dest_days: "الاحد + الاثنين", order_no: "", notes: "" },
+        { id: 11, employee_id: 4,  employee_name: "هالة عبد العزيز حسين", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة الشهيد هشام صفوت الابتدائية", orig_days: "الأربعاء + الخميس", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة الشهيد هشام صفوت", dest_days: "الثلاثاء", order_no: "", notes: "" },
+        { id: 12, employee_id: 4,  employee_name: "هالة عبد العزيز حسين", orig_job: "", orig_school: "", orig_days: "", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة شبرا الثانوية بنات", dest_days: "الأربعاء", order_no: "", notes: "" },
+        { id: 13, employee_id: 4,  employee_name: "هالة عبد العزيز حسين", orig_job: "", orig_school: "", orig_days: "", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة الرشاد الابتدائية", dest_days: "الخميس", order_no: "", notes: "" },
+        { id: 14, employee_id: 5,  employee_name: "ايمن حسين محمد", orig_job: "مسئول قسم المعاشات", orig_school: "قسم المعاشات بالديوان", orig_days: "جميع أيام الأسبوع", dest_job: "مسئول قسم المعاشات بالديوان", dest_school: "قسم المعاشات", dest_days: "الاحد + الاثنين + الثلاثاء", order_no: "", notes: "" },
+        { id: 15, employee_id: 5,  employee_name: "ايمن حسين محمد", orig_job: "", orig_school: "", orig_days: "", dest_job: "مسئول قسم الكسب غير المشروع بالديوان", dest_school: "قسم الكسب غير المشروع", dest_days: "الأربعاء + الخميس", order_no: "", notes: "" },
+        { id: 16, employee_id: 6,  employee_name: "كريمة سيد سعد", orig_job: "سكرتير", orig_school: "مدرسة راتب الابتدائية", orig_days: "الاحد + الاثنين", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة راتب الابتدائية", dest_days: "الاحد", order_no: "", notes: "" },
+        { id: 17, employee_id: 6,  employee_name: "كريمة سيد سعد", orig_job: "سكرتير", orig_school: "مدرسة احمد حلمي الرسمية لغات", orig_days: "الثلاثاء + الأربعاء", dest_job: "سكرتير", dest_school: "مدرسة احمد عرابي الاعدادية بنين", dest_days: "الاثنين", order_no: "", notes: "" },
+        { id: 18, employee_id: 6,  employee_name: "كريمة سيد سعد", orig_job: "سكرتير", orig_school: "مدرسة ناصر الثانوية بنين", orig_days: "الخميس", dest_job: "سكرتير", dest_school: "مدرسة احمد حلمي الرسمية لغات", dest_days: "الثلاثاء + الأربعاء", order_no: "", notes: "" },
+        { id: 19, employee_id: 6,  employee_name: "كريمة سيد سعد", orig_job: "", orig_school: "", orig_days: "", dest_job: "سكرتير", dest_school: "مدرسة ناصر الثانوية بنين", dest_days: "الخميس", order_no: "", notes: "" },
+        { id: 20, employee_id: 7,  employee_name: "رحاب كمال", orig_job: "امين توريدات", orig_school: "مدرسة الترعة الرسمية لغات", orig_days: "الاحد", dest_job: "امين توريدات", dest_school: "مدرسة الزهراء الرسمية لغات", dest_days: "الاحد", order_no: "", notes: "" },
+        { id: 21, employee_id: 7,  employee_name: "رحاب كمال", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة روض الفرج العسكرية الثانوية بنين", orig_days: "الاثنين", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة روض الفرج العسكرية الثانوية بنين", dest_days: "الاثنين", order_no: "", notes: "" },
+        { id: 22, employee_id: 7,  employee_name: "رحاب كمال", orig_job: "مسئول قسم معاشات رصد", orig_school: "قسم معاشات رصد بالديوان", orig_days: "الثلاثاء", dest_job: "مسئول قسم معاشات رصد", dest_school: "قسم معاشات رصد بالديوان", dest_days: "الثلاثاء", order_no: "", notes: "" },
+        { id: 23, employee_id: 7,  employee_name: "رحاب كمال", orig_job: "سكرتير", orig_school: "مدرسة رابعة العدوية الرسمية لغات", orig_days: "الأربعاء", dest_job: "سكرتير", dest_school: "مدرسة رابعة العدوية الرسمية لغات", dest_days: "الأربعاء", order_no: "", notes: "" },
+        { id: 24, employee_id: 7,  employee_name: "رحاب كمال", orig_job: "سكرتير", orig_school: "مدرسة شبرا الفندقية العسكرية", orig_days: "الخميس", dest_job: "سكرتير", dest_school: "مدرسة شبرا الفندقية العسكرية", dest_days: "الخميس", order_no: "", notes: "" },
+        { id: 25, employee_id: 8,  employee_name: "سعاد محمد عبد النعيم", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة الامل الاعدادي والثانوي", orig_days: "الاحد + الاثنين + الثلاثاء", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة الامل الاعدادي والثانوي", dest_days: "الاحد + الاثنين", order_no: "", notes: "" },
+        { id: 26, employee_id: 8,  employee_name: "سعاد محمد عبد النعيم", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة الامل الابتدائية", orig_days: "الأربعاء + الخميس", dest_job: "سكرتير", dest_school: "مدرسة فريد أبو حديد الإعدادية بنين", dest_days: "الثلاثاء", order_no: "", notes: "" },
+        { id: 27, employee_id: 8,  employee_name: "سعاد محمد عبد النعيم", orig_job: "", orig_school: "", orig_days: "", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة الامل الابتدائية", dest_days: "الأربعاء + الخميس", order_no: "", notes: "" },
+        { id: 28, employee_id: 9,  employee_name: "نصرة راغب معوض", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة جواد حسني الرسمية", orig_days: "الاحد + الاثنين + الثلاثاء", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة جواد حسني الرسمية", dest_days: "الاحد + الاثنين", order_no: "", notes: "" },
+        { id: 29, employee_id: 9,  employee_name: "نصرة راغب معوض", orig_job: "امين توريدات", orig_school: "مدرسة عباس العقاد الرسمية لغات", orig_days: "الأربعاء", dest_job: "كاتب", dest_school: "قسم الماهيات بالديوان", dest_days: "الثلاثاء + الأربعاء", order_no: "", notes: "" },
+        { id: 30, employee_id: 9,  employee_name: "نصرة راغب معوض", orig_job: "امين توريدات", orig_school: "مدرسة عبدالله النديم الابتدائية", orig_days: "الخميس", dest_job: "امين توريدات", dest_school: "مدرسة عباس العقاد الرسمية لغات", dest_days: "الخميس", order_no: "", notes: "" },
+        { id: 31, employee_id: 10, employee_name: "نوال عبده موسى", orig_job: "امين توريدات", orig_school: "مدرسة رابعة العدوية الرسمية لغات", orig_days: "الاحد + الاثنين", dest_job: "امين توريدات", dest_school: "مدرسة رابعة العدوية الرسمية لغات", dest_days: "الاحد", order_no: "", notes: "" },
+        { id: 32, employee_id: 10, employee_name: "نوال عبده موسى", orig_job: "امين توريدات", orig_school: "مدرسة الساحل الابتدائية", orig_days: "الثلاثاء", dest_job: "كاتب", dest_school: "قسم المخازن بالديوان", dest_days: "الاثنين والثلاثاء", order_no: "", notes: "" },
+        { id: 33, employee_id: 10, employee_name: "نوال عبده موسى", orig_job: "امين توريدات", orig_school: "مدرسة ناصر الثانوية بنين", orig_days: "الأربعاء", dest_job: "امين توريدات", dest_school: "مدرسة ناصر الثانوية بنين", dest_days: "الأربعاء", order_no: "", notes: "" },
+        { id: 34, employee_id: 10, employee_name: "نوال عبده موسى", orig_job: "امين توريدات", orig_school: "مدرسة السيدة رقية الابتدائية", orig_days: "الخميس", dest_job: "امين توريدات", dest_school: "مدرسة السيدة رقية الابتدائية", dest_days: "الخميس", order_no: "", notes: "" },
+        { id: 35, employee_id: 11, employee_name: "دعاء يحيي محمد", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة رفعت الرسمية لغات ( اقامت بالعمل امين توريدات فقط ورفضت سكرتير )", orig_days: "الاحد + الاثنين", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة رفعت الرسمية لغات", dest_days: "الاحد + الاثنين", order_no: "", notes: "" },
+        { id: 36, employee_id: 11, employee_name: "دعاء يحيي محمد", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة جواد حسني الرسمية ( لم ينفذ )", orig_days: "الثلاثاء", dest_job: "امين توريدات", dest_school: "مدرسة الساحل الابتدائية", dest_days: "الثلاثاء", order_no: "", notes: "" },
+        { id: 37, employee_id: 11, employee_name: "دعاء يحيي محمد", orig_job: "امين توريدات", orig_school: "مدرسة عباس العقاد الرسمية لغات ( لم ينفذ )", orig_days: "الأربعاء", dest_job: "امين توريدات", dest_school: "مدرسة عباس العقاد الرسمية لغات", dest_days: "الأربعاء", order_no: "", notes: "" },
+        { id: 38, employee_id: 11, employee_name: "دعاء يحيي محمد", orig_job: "امين توريدات", orig_school: "مدرسة عبدالله النديم الابتدائية ( لم ينفذ )", orig_days: "", dest_job: "امين توريدات", dest_school: "مدرسة جلال الدسوقي الابتدائية", dest_days: "الخميس", order_no: "", notes: "" },
+        { id: 39, employee_id: 12, employee_name: "منار عطية", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة محمد فريد الرسمية لغات", orig_days: "الاحد + الاثنين", dest_job: "", dest_school: "", dest_days: "", order_no: "", notes: "طارق بن زياد - الأربعاء" }
       ],
       approvals: [
         { order: 1, title: "مدير الشئون المالية والإدارية", label: "" },
@@ -668,7 +674,7 @@
       const rows = state.assignments
         .filter(a => !q || [a.employee_name, a.orig_school, a.dest_school, a.order_no, a.notes, a.orig_job, a.dest_job]
           .some(x => String(x || "").toLowerCase().includes(q)))
-        .sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0));
+        .sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0));
 
       currentFilteredAssignments = rows;
       const tbody = document.querySelector("#assignmentsTable tbody");
@@ -756,6 +762,22 @@
       saveState();
       renderAll();
       showToast("تم حذف الحركة.");
+    });
+
+    document.getElementById("btnClearAllData").addEventListener("click", () => {
+      if (!state.assignments.length) {
+        return showToast("الجدول فارغ بالفعل.");
+      }
+      const ok1 = confirm("هل أنت متأكد من مسح جميع الحركات والبيانات الحالية؟");
+      if (!ok1) return;
+      const ok2 = confirm("تأكيد نهائي: سيتم تفريغ جميع الصفوف من البرنامج والتخزين المحلي. المتابعة؟");
+      if (!ok2) return;
+
+      state.assignments = [];
+      selectedAssignId = null;
+      saveState();
+      renderAll();
+      showToast("تم مسح جميع البيانات بنجاح.");
     });
 
     document.getElementById("assignmentForm").addEventListener("submit", e => {
@@ -856,12 +878,15 @@
         const buf = await file.arrayBuffer();
         const wb = XLSX.read(buf, { type: "array" });
         const firstSheet = wb.Sheets[wb.SheetNames[0]];
-        const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
+        const rawRows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
 
+        let lastEmployee = "";
         let addedCount = 0;
-        rows.forEach(row => {
-          const empName = pickField(row, ["اسم الموظف", "الموظف", "الاسم"]);
-          if (!empName) return;
+
+        rawRows.forEach(row => {
+          let empName = pickField(row, ["اسم الموظف", "الموظف", "الاسم"]);
+          if (empName) lastEmployee = empName;
+          else empName = lastEmployee;
 
           const origJob = pickField(row, ["الوظيفة الأصلية", "وظيفة أصلية"]);
           const origSchool = pickField(row, ["المدرسة الأصلية", "مدرسة أصلية", "الجهة الأصلية"]);
@@ -871,6 +896,8 @@
           const destDays = pickField(row, ["أيام الندب", "أيام المنتدب"]);
           const orderNo = pickField(row, ["رقم الأمر", "الأمر"]);
           const notes = pickField(row, ["ملاحظات", "ملاحظة"]);
+
+          if (!empName && !origJob && !origSchool && !destJob && !destSchool && !notes) return;
 
           [origSchool, destSchool].forEach(sch => {
             if (sch && sch !== "غير محدد بالكشف" && !state.schools.some(s => s.name === sch)) {
