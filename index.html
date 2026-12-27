@@ -75,11 +75,7 @@
       flex-shrink: 0;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
-    .brand-logo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
+    .brand-logo-box img { width: 100%; height: 100%; object-fit: contain; }
 
     .view-banner {
       background: #fff;
@@ -106,6 +102,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      flex-shrink: 0;
     }
     .mini-logo img { width: 100%; height: 100%; object-fit: contain; }
     .view-banner-title { font-weight: bold; color: var(--navy); font-size: 14px; }
@@ -137,7 +134,7 @@
       border: none;
       background: #CBD5E1;
       color: var(--text-dark);
-      padding: 11px 20px;
+      padding: 11px 18px;
       font-size: 14px;
       font-weight: bold;
       border-radius: 8px 8px 0 0;
@@ -183,9 +180,10 @@
       color: #fff;
       font-weight: bold;
       font-size: 13px;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 6px;
       cursor: pointer;
+      white-space: nowrap;
     }
     button.btn:hover { opacity: 0.92; }
     .btn-primary { background: var(--primary); }
@@ -195,9 +193,10 @@
     .btn-slate { background: #475569; }
     .btn-excel { background: #15803D; }
 
-    .table-wrap { flex: 1; overflow: auto; padding: 12px; }
+    .table-wrap { flex: 1; overflow: auto; padding: 12px; -webkit-overflow-scrolling: touch; }
     table.data-table {
       width: 100%;
+      min-width: 920px;
       border-collapse: collapse;
       font-size: 13px;
       background: #fff;
@@ -214,18 +213,157 @@
     }
     table.data-table td {
       padding: 8px;
-      border: 1px solid var(--border);
+      border: 1px solid #64748B;
       vertical-align: middle;
     }
     table.data-table tbody tr:nth-child(even) { background: var(--row-alt); }
     table.data-table tbody tr.selected { background: var(--row-sel); }
 
-    .form-grid-wrap { padding: 20px; background: var(--bg-main); flex: 1; overflow: auto; }
+    /* وضع التعديل الكامل بصفحة بيضاء */
+    body.editor-white-mode { background: #FFFFFF !important; }
+    body.editor-white-mode > header,
+    body.editor-white-mode > .view-banner,
+    body.editor-white-mode > .kpi-strip,
+    body.editor-white-mode > main.tabs-wrap,
+    body.editor-white-mode > .statusbar,
+    body.editor-white-mode > footer.dedication { display: none !important; }
+
+    #editorWorkspace {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #FFFFFF;
+      z-index: 5000;
+      flex-direction: column;
+      padding: 14px;
+      gap: 10px;
+    }
+    body.editor-white-mode #editorWorkspace { display: flex; }
+
+    .editor-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+    }
+    .editor-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+    .editor-title { font-weight: bold; font-size: 16px; color: #0F172A; }
+    .editor-hint { font-size: 12px; color: #475569; }
+    .editor-dirty-badge {
+      display: inline-block;
+      margin-right: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #F59E0B;
+    }
+
+    .editor-table-wrap {
+      flex: 1;
+      overflow: auto;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    table.edit-table {
+      width: 100%;
+      min-width: 1080px;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      font-size: 13px;
+    }
+    table.edit-table th {
+      background: #F8FAFC;
+      color: #0F172A;
+      border: 1px solid #64748B;
+      padding: 8px 6px;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      white-space: nowrap;
+    }
+    table.edit-table td {
+      border: 1px solid #64748B;
+      padding: 0;
+      background: #FFFFFF;
+      vertical-align: middle;
+    }
+    table.edit-table td.merged-emp-cell {
+      padding: 8px;
+      background: #F8FAFC;
+      font-weight: bold;
+      vertical-align: middle;
+    }
+    .emp-box-editor {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .emp-box-actions {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+    }
+    .cell-input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 0;
+      background: #FFFFFF;
+      padding: 8px 6px;
+      font-size: 13px;
+      outline: none;
+    }
+    .cell-input.emp-name-input {
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      background: #FFFFFF;
+      font-weight: bold;
+    }
+    .cell-input:focus {
+      background: #EFF6FF;
+      box-shadow: inset 0 0 0 2px #2563EB;
+    }
+
+    /* نافذة تأكيد حفظ التعديلات عند الرجوع */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 9000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 430px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    .modal-title { font-size: 16px; font-weight: bold; color: #0F2942; margin: 0 0 8px; }
+    .modal-body { font-size: 14px; color: #334155; line-height: 1.6; margin-bottom: 18px; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+
+    .form-grid-wrap { padding: 16px; background: var(--bg-main); flex: 1; overflow: auto; }
     .form-card {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 24px;
+      padding: 20px;
       max-width: 1000px;
       margin: 0 auto;
     }
@@ -289,8 +427,26 @@
     }
 
     @media (max-width: 900px) {
-      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); padding: 8px 10px 4px; gap: 8px; }
       .form-grid { grid-template-columns: 1fr; }
+      .view-banner { margin: 8px 10px 0; padding: 8px 10px; }
+      .tabs-wrap { padding: 6px 10px 10px; }
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 10px 12px; gap: 8px; }
+      .brand-logo-box { width: 52px; height: 52px; }
+      .hdr-sub { font-size: 11px; }
+      .hdr-title { font-size: 15px; }
+      .hdr-badge { font-size: 10px; padding: 4px 8px; }
+      .tab-btn { flex: 1 1 calc(50% - 6px); padding: 9px 8px; font-size: 12px; text-align: center; }
+      .toolbar { padding: 8px 10px; }
+      .toolbar-group { width: 100%; }
+      #searchInput, #schoolNameInput, #orderFilterInput { width: 100% !important; }
+      .toolbar-group button.btn, .editor-topbar button.btn { flex: 1 1 auto; }
+      .modal-actions { flex-direction: column; }
+      .modal-actions button.btn { width: 100%; }
+      .toast { left: 10px; right: 10px; bottom: 16px; text-align: center; }
     }
   </style>
 </head>
@@ -360,6 +516,8 @@
           <input id="searchInput" type="text" placeholder="ابحث بالاسم أو المدرسة أو رقم الأمر..." style="width:270px;" />
         </div>
         <div class="toolbar-group">
+          <button class="btn btn-primary" id="btnEditSelectedEmployee">✏️ تعديل الموظف</button>
+          <button class="btn btn-accent" id="btnEditAllEmployees">📝 تعديل جميع الموظفين</button>
           <button class="btn btn-primary" id="btnCopyAssign">📋 نسخ جميع البيانات</button>
           <button class="btn btn-accent" id="btnExportCsv">📤 تصدير Excel / CSV</button>
           <button class="btn btn-excel" id="btnImportXlsx">📥 استيراد Excel (xlsx)</button>
@@ -494,6 +652,60 @@
     </section>
   </main>
 
+  <!-- مساحة التعديل البيضاء الكاملة (الأسماء المكررة في مربع كبير مدمج) -->
+  <div id="editorWorkspace" aria-live="polite">
+    <div class="editor-topbar">
+      <div class="editor-title-wrap">
+        <div class="editor-title">
+          <span id="editorModeTitle">تعديل البيانات</span>
+          <span class="editor-dirty-badge" id="editorDirtyBadge" style="display:none;">تعديلات غير محفوظة</span>
+        </div>
+        <div class="editor-hint">الأسماء المكررة مجمعة في مربع كبير — اضغط Ctrl + S لحفظ التعديلات</div>
+      </div>
+      <div class="toolbar-group">
+        <button class="btn btn-accent" id="btnEditorAddGroup">➕ إضافة موظف / مربع</button>
+        <button class="btn btn-primary" id="btnSaveEdits">حفظ التعديلات</button>
+        <button class="btn btn-slate" id="btnBackToMain">الرجوع للواجهة الرئيسية</button>
+      </div>
+    </div>
+
+    <div class="editor-table-wrap">
+      <table class="edit-table" id="editorTable">
+        <thead>
+          <tr>
+            <th style="width:46px;">م</th>
+            <th style="min-width:210px;">اسم الموظف (مربع مجمع)</th>
+            <th style="min-width:150px;">الوظيفة الأصلية</th>
+            <th style="min-width:210px;">المدرسة الأصلية</th>
+            <th style="min-width:120px;">أيام</th>
+            <th style="min-width:150px;">الوظيفة المنتدب إليها</th>
+            <th style="min-width:210px;">المدرسة المنتدب إليها</th>
+            <th style="min-width:120px;">أيام</th>
+            <th style="min-width:105px;">رقم الأمر</th>
+            <th style="min-width:170px;">ملاحظات</th>
+            <th style="width:68px;">حذف</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد حفظ التعديلات عند الرجوع -->
+  <div class="modal-backdrop" id="confirmSaveModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 class="modal-title">تنبيه بوجود تعديلات</h3>
+      <div class="modal-body">
+        قمت بإجراء تعديلات على البيانات. هل تريد حفظ التعديلات قبل الرجوع للواجهة الرئيسية؟
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modalSaveBtn">حفظ التعديلات</button>
+        <button class="btn btn-danger" id="modalDiscardBtn">لا</button>
+        <button class="btn btn-slate" id="modalCancelBtn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
   <div class="statusbar">
     <span id="statusText">جاهز</span>
     <span>التخزين: localStorage (coordination_sahel_v1)</span>
@@ -511,12 +723,8 @@
     const FINANCE_LOGO_SRC = "logo_finance_left.jpg";
 
     function applyBrandLogos() {
-      document.querySelectorAll(".logo-admin-img").forEach(img => {
-        img.src = ADMIN_LOGO_SRC;
-      });
-      document.querySelectorAll(".logo-finance-img").forEach(img => {
-        img.src = FINANCE_LOGO_SRC;
-      });
+      document.querySelectorAll(".logo-admin-img").forEach(img => { img.src = ADMIN_LOGO_SRC; });
+      document.querySelectorAll(".logo-finance-img").forEach(img => { img.src = FINANCE_LOGO_SRC; });
     }
     applyBrandLogos();
 
@@ -598,9 +806,7 @@
       ]
     };
 
-    function cloneSeed() {
-      return JSON.parse(JSON.stringify(EMBEDDED_SEED_DATA));
-    }
+    function cloneSeed() { return JSON.parse(JSON.stringify(EMBEDDED_SEED_DATA)); }
 
     function loadState() {
       try {
@@ -616,12 +822,20 @@
 
     let state = loadState();
     let selectedAssignId = null;
+    let selectedEmployeeName = "";
     let selectedSchoolId = null;
     let currentFilteredAssignments = [];
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
+    // حالة وضع التعديل (مجموعات الموظفين في مربعات كبيرة)
+    let editorState = {
+      active: false,
+      mode: "all", // "single" | "all"
+      targetEmployee: "",
+      groups: [], // [{ name: "", items: [{...}] }]
+      dirty: false
+    };
+
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -631,19 +845,9 @@
       showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    function nextId(arr) {
-      return arr.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1;
-    }
-
-    function escapeHtml(v) {
-      return String(v ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-    }
-    function escapeAttr(v) {
-      return escapeHtml(v).replace(/"/g, "&quot;");
-    }
+    function nextId(arr) { return arr.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1; }
+    function escapeHtml(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function escapeAttr(v) { return escapeHtml(v).replace(/"/g, "&quot;"); }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -669,45 +873,85 @@
         .map(s => `<option value="${escapeAttr(s.name)}"></option>`).join("");
     }
 
+    function groupAssignmentsByEmployee(rows) {
+      const groups = [];
+      const map = new Map();
+      rows.forEach(a => {
+        const key = (a.employee_name || "").trim() || `__row_${a.id}`;
+        if (!map.has(key)) {
+          const g = { name: a.employee_name || "", items: [] };
+          map.set(key, g);
+          groups.push(g);
+        }
+        map.get(key).items.push({ ...a });
+      });
+      return groups;
+    }
+
     function renderAssignments() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const rows = state.assignments
+      const filtered = state.assignments
         .filter(a => !q || [a.employee_name, a.orig_school, a.dest_school, a.order_no, a.notes, a.orig_job, a.dest_job]
           .some(x => String(x || "").toLowerCase().includes(q)))
         .sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0));
 
-      currentFilteredAssignments = rows;
+      currentFilteredAssignments = filtered;
+      const groups = groupAssignmentsByEmployee(filtered);
+
       const tbody = document.querySelector("#assignmentsTable tbody");
-      tbody.innerHTML = rows.map(a => `
-        <tr data-id="${a.id}" class="${a.id === selectedAssignId ? "selected" : ""}">
-          <td style="text-align:center;">${escapeHtml(a.id)}</td>
-          <td style="font-weight:bold;">${escapeHtml(a.employee_name)}</td>
-          <td style="text-align:center;">${escapeHtml(a.orig_job)}</td>
-          <td>${escapeHtml(a.orig_school)}</td>
-          <td style="text-align:center;">${escapeHtml(a.orig_days)}</td>
-          <td style="text-align:center;">${escapeHtml(a.dest_job)}</td>
-          <td>${escapeHtml(a.dest_school)}</td>
-          <td style="text-align:center;">${escapeHtml(a.dest_days)}</td>
-          <td style="text-align:center;">${escapeHtml(a.order_no)}</td>
-          <td>${escapeHtml(a.notes)}</td>
-        </tr>
-      `).join("");
+      let html = "";
+
+      groups.forEach((g, gIdx) => {
+        const span = g.items.length;
+        const notesAll = [...new Set(g.items.map(x => (x.notes || "").trim()).filter(Boolean))].join(" / ");
+        const ordersAll = [...new Set(g.items.map(x => (x.order_no || "").trim()).filter(Boolean))].join(" / ");
+
+        g.items.forEach((a, i) => {
+          const sel = a.id === selectedAssignId ? "selected" : "";
+          if (i === 0) {
+            html += `
+              <tr data-id="${a.id}" data-emp="${escapeAttr(g.name)}" class="${sel}">
+                <td rowspan="${span}" style="text-align:center; font-weight:bold;">${gIdx + 1}</td>
+                <td rowspan="${span}" style="font-weight:bold; background:#F8FAFC;">${escapeHtml(g.name)}</td>
+                <td style="text-align:center;">${escapeHtml(a.orig_job)}</td>
+                <td>${escapeHtml(a.orig_school)}</td>
+                <td style="text-align:center;">${escapeHtml(a.orig_days)}</td>
+                <td style="text-align:center;">${escapeHtml(a.dest_job)}</td>
+                <td>${escapeHtml(a.dest_school)}</td>
+                <td style="text-align:center;">${escapeHtml(a.dest_days)}</td>
+                <td rowspan="${span}" style="text-align:center;">${escapeHtml(ordersAll)}</td>
+                <td rowspan="${span}">${escapeHtml(notesAll)}</td>
+              </tr>`;
+          } else {
+            html += `
+              <tr data-id="${a.id}" data-emp="${escapeAttr(g.name)}" class="${sel}">
+                <td style="text-align:center;">${escapeHtml(a.orig_job)}</td>
+                <td>${escapeHtml(a.orig_school)}</td>
+                <td style="text-align:center;">${escapeHtml(a.orig_days)}</td>
+                <td style="text-align:center;">${escapeHtml(a.dest_job)}</td>
+                <td>${escapeHtml(a.dest_school)}</td>
+                <td style="text-align:center;">${escapeHtml(a.dest_days)}</td>
+              </tr>`;
+          }
+        });
+      });
+
+      tbody.innerHTML = html;
 
       tbody.querySelectorAll("tr").forEach(tr => {
         tr.addEventListener("click", () => {
           selectedAssignId = Number(tr.dataset.id);
+          selectedEmployeeName = tr.dataset.emp || "";
           renderAssignments();
         });
       });
 
       document.getElementById("statusText").textContent =
-        `عدد الحركات المعروضة: ${rows.length} من أصل ${state.assignments.length}`;
+        `عدد الحركات المعروضة: ${filtered.length} ضمن ${groups.length} موظف`;
     }
 
     function renderSchools() {
-      const sorted = [...state.schools].sort((a, b) =>
-        String(a.name || "").localeCompare(String(b.name || ""), "ar")
-      );
+      const sorted = [...state.schools].sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "ar"));
       const tbody = document.querySelector("#schoolsTable tbody");
       tbody.innerHTML = sorted.map(s => `
         <tr data-id="${s.id}" class="${s.id === selectedSchoolId ? "selected" : ""}">
@@ -732,6 +976,245 @@
       renderSchools();
     }
 
+    /* ---------------- وضع التعديل (الأسماء المكررة في مربع كبير مدمج) ---------------- */
+    function updateDirtyBadge() {
+      document.getElementById("editorDirtyBadge").style.display = editorState.dirty ? "inline-block" : "none";
+    }
+
+    function openEditor(mode) {
+      if (mode === "single") {
+        let empName = selectedEmployeeName;
+        if (!empName && selectedAssignId) {
+          const found = state.assignments.find(a => a.id === selectedAssignId);
+          empName = found ? found.employee_name : "";
+        }
+        if (!empName) {
+          return showToast("اختر موظفًا من الجدول أولًا لتعديله.");
+        }
+        editorState.mode = "single";
+        editorState.targetEmployee = empName;
+        const rows = state.assignments.filter(a => (a.employee_name || "").trim() === empName.trim());
+        editorState.groups = groupAssignmentsByEmployee(rows);
+        document.getElementById("editorModeTitle").textContent = `تعديل بيانات الموظف: ${empName}`;
+      } else {
+        editorState.mode = "all";
+        editorState.targetEmployee = "";
+        editorState.groups = groupAssignmentsByEmployee(state.assignments);
+        document.getElementById("editorModeTitle").textContent = "تعديل جميع الموظفين";
+      }
+
+      editorState.active = true;
+      editorState.dirty = false;
+      updateDirtyBadge();
+      renderEditorTable();
+      document.body.classList.add("editor-white-mode");
+    }
+
+    function renderEditorTable() {
+      const tbody = document.querySelector("#editorTable tbody");
+      let html = "";
+
+      editorState.groups.forEach((g, gIdx) => {
+        const span = Math.max(1, g.items.length);
+        g.items.forEach((row, rIdx) => {
+          const rowCells = `
+            <td><input class="cell-input" type="text" data-g="${gIdx}" data-r="${rIdx}" data-field="orig_job" value="${escapeAttr(row.orig_job || "")}" /></td>
+            <td><input class="cell-input" type="text" data-g="${gIdx}" data-r="${rIdx}" data-field="orig_school" value="${escapeAttr(row.orig_school || "")}" /></td>
+            <td><input class="cell-input" type="text" data-g="${gIdx}" data-r="${rIdx}" data-field="orig_days" value="${escapeAttr(row.orig_days || "")}" /></td>
+            <td><input class="cell-input" type="text" data-g="${gIdx}" data-r="${rIdx}" data-field="dest_job" value="${escapeAttr(row.dest_job || "")}" /></td>
+            <td><input class="cell-input" type="text" data-g="${gIdx}" data-r="${rIdx}" data-field="dest_school" value="${escapeAttr(row.dest_school || "")}" /></td>
+            <td><input class="cell-input" type="text" data-g="${gIdx}" data-r="${rIdx}" data-field="dest_days" value="${escapeAttr(row.dest_days || "")}" /></td>
+            <td><input class="cell-input" type="text" data-g="${gIdx}" data-r="${rIdx}" data-field="order_no" value="${escapeAttr(row.order_no || "")}" /></td>
+            <td><input class="cell-input" type="text" data-g="${gIdx}" data-r="${rIdx}" data-field="notes" value="${escapeAttr(row.notes || "")}" /></td>
+            <td style="text-align:center;">
+              <button type="button" class="btn btn-danger" style="padding:4px 8px; font-size:12px;" data-del-g="${gIdx}" data-del-r="${rIdx}">حذف</button>
+            </td>
+          `;
+
+          if (rIdx === 0) {
+            html += `
+              <tr>
+                <td rowspan="${span}" style="text-align:center; font-weight:bold; background:#F8FAFC;">${gIdx + 1}</td>
+                <td rowspan="${span}" class="merged-emp-cell">
+                  <div class="emp-box-editor">
+                    <input class="cell-input emp-name-input" type="text" data-g="${gIdx}" data-field="group_name" value="${escapeAttr(g.name || "")}" placeholder="اسم الموظف" />
+                    <div class="emp-box-actions">
+                      <button type="button" class="btn btn-accent" style="padding:3px 8px; font-size:11px;" data-add-sub="${gIdx}">+ صف تحت</button>
+                    </div>
+                  </div>
+                </td>
+                ${rowCells}
+              </tr>`;
+          } else {
+            html += `<tr>${rowCells}</tr>`;
+          }
+        });
+      });
+
+      tbody.innerHTML = html;
+
+      tbody.querySelectorAll(".cell-input").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const gIdx = Number(inp.dataset.g);
+          const field = inp.dataset.field;
+          if (field === "group_name") {
+            editorState.groups[gIdx].name = inp.value;
+            editorState.groups[gIdx].items.forEach(item => { item.employee_name = inp.value; });
+          } else {
+            const rIdx = Number(inp.dataset.r);
+            editorState.groups[gIdx].items[rIdx][field] = inp.value;
+          }
+          if (!editorState.dirty) {
+            editorState.dirty = true;
+            updateDirtyBadge();
+          }
+        });
+      });
+
+      tbody.querySelectorAll("button[data-add-sub]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const gIdx = Number(btn.dataset.addSub);
+          const g = editorState.groups[gIdx];
+          g.items.push({
+            id: nextId(state.assignments) + Math.floor(Math.random() * 1000),
+            employee_id: 0,
+            employee_name: g.name,
+            orig_job: "", orig_school: "", orig_days: "",
+            dest_job: "", dest_school: "", dest_days: "",
+            order_no: "", notes: ""
+          });
+          editorState.dirty = true;
+          updateDirtyBadge();
+          renderEditorTable();
+        });
+      });
+
+      tbody.querySelectorAll("button[data-del-g]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const gIdx = Number(btn.dataset.delG);
+          const rIdx = Number(btn.dataset.delR);
+          const g = editorState.groups[gIdx];
+          g.items.splice(rIdx, 1);
+          if (!g.items.length) {
+            editorState.groups.splice(gIdx, 1);
+          }
+          editorState.dirty = true;
+          updateDirtyBadge();
+          renderEditorTable();
+        });
+      });
+    }
+
+    function saveEditorChanges() {
+      if (!editorState.active) return;
+
+      const flattened = [];
+      editorState.groups.forEach(g => {
+        const gName = String(g.name || "").trim();
+        g.items.forEach(r => {
+          const hasAny = [gName, r.orig_job, r.orig_school, r.orig_days, r.dest_job, r.dest_school, r.dest_days, r.order_no, r.notes]
+            .some(v => String(v || "").trim() !== "");
+          if (!hasAny) return;
+          flattened.push({
+            ...r,
+            id: r.id || nextId(state.assignments) + flattened.length,
+            employee_name: gName || editorState.targetEmployee
+          });
+        });
+      });
+
+      // إضافة أي مدرسة أو جهة جديدة تلقائيًا إلى الدليل
+      flattened.forEach(r => {
+        [r.orig_school, r.dest_school].forEach(sch => {
+          const s = String(sch || "").trim();
+          if (s && s !== "غير محدد بالكشف" && !state.schools.some(x => x.name === s)) {
+            state.schools.push({ id: nextId(state.schools), name: s, type: "مدرسة" });
+          }
+        });
+      });
+
+      if (editorState.mode === "single") {
+        const target = editorState.targetEmployee.trim();
+        const others = state.assignments.filter(a => (a.employee_name || "").trim() !== target);
+        state.assignments = [...others, ...flattened];
+      } else {
+        state.assignments = flattened.map((r, i) => ({ ...r, id: r.id || (i + 1) }));
+      }
+
+      saveState();
+      editorState.dirty = false;
+      updateDirtyBadge();
+      renderAll();
+      showToast("تم حفظ التعديلات بنجاح.");
+    }
+
+    function exitEditorToMain() {
+      editorState.active = false;
+      editorState.dirty = false;
+      editorState.groups = [];
+      updateDirtyBadge();
+      document.body.classList.remove("editor-white-mode");
+    }
+
+    const confirmModal = document.getElementById("confirmSaveModal");
+    function openConfirmModal() { confirmModal.classList.add("open"); }
+    function closeConfirmModal() { confirmModal.classList.remove("open"); }
+
+    document.getElementById("btnEditSelectedEmployee").addEventListener("click", () => openEditor("single"));
+    document.getElementById("btnEditAllEmployees").addEventListener("click", () => openEditor("all"));
+
+    document.getElementById("btnEditorAddGroup").addEventListener("click", () => {
+      editorState.groups.push({
+        name: editorState.mode === "single" ? editorState.targetEmployee : "",
+        items: [{
+          id: nextId(state.assignments) + editorState.groups.length + 1,
+          employee_id: 0,
+          employee_name: editorState.mode === "single" ? editorState.targetEmployee : "",
+          orig_job: "", orig_school: "", orig_days: "",
+          dest_job: "", dest_school: "", dest_days: "",
+          order_no: "", notes: ""
+        }]
+      });
+      editorState.dirty = true;
+      updateDirtyBadge();
+      renderEditorTable();
+    });
+
+    document.getElementById("btnSaveEdits").addEventListener("click", saveEditorChanges);
+
+    document.getElementById("btnBackToMain").addEventListener("click", () => {
+      if (!editorState.dirty) {
+        exitEditorToMain();
+        return;
+      }
+      openConfirmModal();
+    });
+
+    document.getElementById("modalSaveBtn").addEventListener("click", () => {
+      saveEditorChanges();
+      closeConfirmModal();
+      exitEditorToMain();
+    });
+
+    document.getElementById("modalDiscardBtn").addEventListener("click", () => {
+      closeConfirmModal();
+      exitEditorToMain();
+      showToast("تم الرجوع دون حفظ التعديلات.");
+    });
+
+    document.getElementById("modalCancelBtn").addEventListener("click", closeConfirmModal);
+
+    // اختصار Ctrl + S / Cmd + S لحفظ التعديلات
+    window.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        if (editorState.active) {
+          e.preventDefault();
+          saveEditorChanges();
+        }
+      }
+    });
+
+    /* ---------------- باقي الوظائف ---------------- */
     function copyTSV(headers, rows) {
       if (!rows.length) return showToast("لا توجد بيانات لنسخها.");
       const clean = v => String(v ?? "").replace(/[\t\r\n]+/g, " ").trim();
@@ -759,22 +1242,19 @@
       if (!selectedAssignId) return showToast("اختر حركة أولًا لحذفها.");
       state.assignments = state.assignments.filter(a => a.id !== selectedAssignId);
       selectedAssignId = null;
+      selectedEmployeeName = "";
       saveState();
       renderAll();
       showToast("تم حذف الحركة.");
     });
 
     document.getElementById("btnClearAllData").addEventListener("click", () => {
-      if (!state.assignments.length) {
-        return showToast("الجدول فارغ بالفعل.");
-      }
-      const ok1 = confirm("هل أنت متأكد من مسح جميع الحركات والبيانات الحالية؟");
-      if (!ok1) return;
-      const ok2 = confirm("تأكيد نهائي: سيتم تفريغ جميع الصفوف من البرنامج والتخزين المحلي. المتابعة؟");
-      if (!ok2) return;
-
+      if (!state.assignments.length) return showToast("الجدول فارغ بالفعل.");
+      if (!confirm("هل أنت متأكد من مسح جميع الحركات والبيانات الحالية؟")) return;
+      if (!confirm("تأكيد نهائي: سيتم تفريغ جميع الصفوف من البرنامج والتخزين المحلي. المتابعة؟")) return;
       state.assignments = [];
       selectedAssignId = null;
+      selectedEmployeeName = "";
       saveState();
       renderAll();
       showToast("تم مسح جميع البيانات بنجاح.");
@@ -810,9 +1290,7 @@
       showToast("تم حفظ الحركة بنجاح.");
     });
 
-    document.getElementById("btnClearForm").addEventListener("click", () => {
-      document.getElementById("assignmentForm").reset();
-    });
+    document.getElementById("btnClearForm").addEventListener("click", () => document.getElementById("assignmentForm").reset());
 
     document.getElementById("btnAddSchool").addEventListener("click", () => {
       const name = document.getElementById("schoolNameInput").value.trim();
@@ -851,22 +1329,15 @@
     });
 
     document.getElementById("btnImportXlsx").addEventListener("click", () => {
-      if (typeof XLSX === "undefined") {
-        return showToast("مكتبة Excel غير متاحة حاليًا. تحقق من الاتصال بالإنترنت.");
-      }
+      if (typeof XLSX === "undefined") return showToast("مكتبة Excel غير متاحة حاليًا.");
       document.getElementById("xlsxFileInput").click();
     });
 
-    function normalizeKey(k) {
-      return String(k || "").replace(/\s+/g, " ").trim();
-    }
-
+    function normalizeKey(k) { return String(k || "").replace(/\s+/g, " ").trim(); }
     function pickField(row, candidates) {
       for (const [k, v] of Object.entries(row)) {
         const nk = normalizeKey(k);
-        if (candidates.some(c => nk === c || nk.includes(c))) {
-          return String(v ?? "").trim();
-        }
+        if (candidates.some(c => nk === c || nk.includes(c))) return String(v ?? "").trim();
       }
       return "";
     }
@@ -879,7 +1350,6 @@
         const wb = XLSX.read(buf, { type: "array" });
         const firstSheet = wb.Sheets[wb.SheetNames[0]];
         const rawRows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
-
         let lastEmployee = "";
         let addedCount = 0;
 
@@ -909,21 +1379,16 @@
             id: nextId(state.assignments),
             employee_id: nextId(state.assignments),
             employee_name: empName,
-            orig_job: origJob,
-            orig_school: origSchool,
-            orig_days: origDays,
-            dest_job: destJob,
-            dest_school: destSchool,
-            dest_days: destDays,
-            order_no: orderNo,
-            notes
+            orig_job: origJob, orig_school: origSchool, orig_days: origDays,
+            dest_job: destJob, dest_school: destSchool, dest_days: destDays,
+            order_no: orderNo, notes
           });
           addedCount++;
         });
 
         saveState();
         renderAll();
-        showToast(addedCount ? `تم استيراد ${addedCount} حركة من Excel.` : "لم يتم العثور على صفوف صالحة في ملف xlsx.");
+        showToast(addedCount ? `تم استيراد ${addedCount} حركة من Excel.` : "لم يتم العثور على صفوف صالحة.");
       } catch {
         showToast("تعذر قراءة ملف Excel (xlsx).");
       }
@@ -949,20 +1414,13 @@
               id: nextId(state.assignments),
               employee_id: a.employee_id || nextId(state.assignments),
               employee_name: a.employee_name || "",
-              orig_job: a.orig_job || "",
-              orig_school: a.orig_school || "",
-              orig_days: a.orig_days || "",
-              dest_job: a.dest_job || "",
-              dest_school: a.dest_school || "",
-              dest_days: a.dest_days || "",
-              order_no: a.order_no || "",
-              notes: a.notes || ""
+              orig_job: a.orig_job || "", orig_school: a.orig_school || "", orig_days: a.orig_days || "",
+              dest_job: a.dest_job || "", dest_school: a.dest_school || "", dest_days: a.dest_days || "",
+              order_no: a.order_no || "", notes: a.notes || ""
             });
           });
         }
-        if (Array.isArray(data.approvals) && data.approvals.length) {
-          state.approvals = data.approvals;
-        }
+        if (Array.isArray(data.approvals) && data.approvals.length) state.approvals = data.approvals;
         saveState();
         renderAll();
         showToast("تم استيراد JSON وحفظه.");
@@ -975,6 +1433,7 @@
     document.getElementById("btnResetSeed").addEventListener("click", () => {
       state = cloneSeed();
       selectedAssignId = null;
+      selectedEmployeeName = "";
       selectedSchoolId = null;
       saveState();
       renderAll();
@@ -988,9 +1447,7 @@
       const map = new Map();
       filtered.forEach(a => {
         const key = `${a.employee_name || ""}__${a.order_no || ""}`;
-        if (!map.has(key)) {
-          map.set(key, { name: a.employee_name || "", order_no: a.order_no || "", notes: a.notes || "", moves: [] });
-        }
+        if (!map.has(key)) map.set(key, { name: a.employee_name || "", order_no: a.order_no || "", notes: a.notes || "", moves: [] });
         map.get(key).moves.push([a.orig_job, a.orig_school, a.orig_days, a.dest_job, a.dest_school, a.dest_days]);
       });
       return [...map.values()];
@@ -1057,21 +1514,13 @@
             ? `<tr>
                 <td rowspan="${moves.length}" class="col-m">${idx + 1}</td>
                 <td rowspan="${moves.length}" class="col-name">${escapeHtml(emp.name)}</td>
-                <td>${escapeHtml(m[0])}</td>
-                <td>${escapeHtml(m[1])}</td>
-                <td class="col-days">${escapeHtml(m[2])}</td>
-                <td>${escapeHtml(m[3])}</td>
-                <td>${escapeHtml(m[4])}</td>
-                <td class="col-days">${escapeHtml(m[5])}</td>
+                <td>${escapeHtml(m[0])}</td><td>${escapeHtml(m[1])}</td><td class="col-days">${escapeHtml(m[2])}</td>
+                <td>${escapeHtml(m[3])}</td><td>${escapeHtml(m[4])}</td><td class="col-days">${escapeHtml(m[5])}</td>
                 <td rowspan="${moves.length}" class="col-notes">${escapeHtml(emp.notes)}</td>
               </tr>`
             : `<tr>
-                <td>${escapeHtml(m[0])}</td>
-                <td>${escapeHtml(m[1])}</td>
-                <td class="col-days">${escapeHtml(m[2])}</td>
-                <td>${escapeHtml(m[3])}</td>
-                <td>${escapeHtml(m[4])}</td>
-                <td class="col-days">${escapeHtml(m[5])}</td>
+                <td>${escapeHtml(m[0])}</td><td>${escapeHtml(m[1])}</td><td class="col-days">${escapeHtml(m[2])}</td>
+                <td>${escapeHtml(m[3])}</td><td>${escapeHtml(m[4])}</td><td class="col-days">${escapeHtml(m[5])}</td>
               </tr>`
           ).join("");
 
@@ -1080,40 +1529,25 @@
               <div class="hdr-box">
                 <div class="logo-slot"><img src="${ADMIN_LOGO_SRC}" alt="إدارة الساحل التعليمية"/></div>
                 <div class="hdr-text">
-                  <div>محافظة القاهرة</div>
-                  <div>إدارة الساحل التعليمية</div>
-                  <div>الشئون المالية والإدارية</div>
-                  <div>تنسيق العمال والإداريين والقانونيين</div>
+                  <div>محافظة القاهرة</div><div>إدارة الساحل التعليمية</div>
+                  <div>الشئون المالية والإدارية</div><div>تنسيق العمال والإداريين والقانونيين</div>
                 </div>
                 <div class="logo-slot"><img src="${FINANCE_LOGO_SRC}" alt="الشئون المالية والإدارية"/></div>
               </div>
-
               <div class="title-bar">مستخرج أمر إداري ( تنفيذ حركة )</div>
-              <div class="meta-bar">
-                رقم الأمر: (&nbsp; ${escapeHtml(emp.order_no || orderNo || "      ")} &nbsp;) &nbsp;|&nbsp; بتاريخ: &nbsp; / &nbsp; / &nbsp; 2026
-              </div>
-
+              <div class="meta-bar">رقم الأمر: (&nbsp; ${escapeHtml(emp.order_no || orderNo || "      ")} &nbsp;) &nbsp;|&nbsp; بتاريخ: &nbsp; / &nbsp; / &nbsp; 2026</div>
               <table class="data-tbl">
                 <thead>
                   <tr>
-                    <th style="width:4%">م</th>
-                    <th style="width:16%">اسم الموظف</th>
-                    <th style="width:13%">الوظيفة الأصلية</th>
-                    <th style="width:16%">المدرسة الأصلية</th>
-                    <th style="width:5%">أيام</th>
-                    <th style="width:13%">الوظيفة المنتدب إليها</th>
-                    <th style="width:16%">المدرسة المنتدب إليها</th>
-                    <th style="width:5%">أيام</th>
+                    <th style="width:4%">م</th><th style="width:16%">اسم الموظف</th>
+                    <th style="width:13%">الوظيفة الأصلية</th><th style="width:16%">المدرسة الأصلية</th><th style="width:5%">أيام</th>
+                    <th style="width:13%">الوظيفة المنتدب إليها</th><th style="width:16%">المدرسة المنتدب إليها</th><th style="width:5%">أيام</th>
                     <th style="width:12%">ملاحظات</th>
                   </tr>
                 </thead>
                 <tbody>${trs}</tbody>
               </table>
-
-              <div class="legal-line">
-                على جميع الجهات المختصة تنفيذ هذا الأمر كل فيما يخصه، مع إخلاء طرف المذكور من الجهة المنتدب منها ومباشرته العمل بالجهة المنتدب إليها وفقاً للأيام الموضحة أعلاه.
-              </div>
-
+              <div class="legal-line">على جميع الجهات المختصة تنفيذ هذا الأمر كل فيما يخصه، مع إخلاء طرف المذكور من الجهة المنتدب منها ومباشرته العمل بالجهة المنتدب إليها وفقاً للأيام الموضحة أعلاه.</div>
               <div class="footer-sigs">
                 <table class="sig-right-tbl">
                   <tr><td class="sig-title">مدير الشئون المالية والإدارية</td><td>التوقيع : ....................</td></tr>
@@ -1122,7 +1556,6 @@
                   <tr><td class="sig-title">الموجه الأول المالي والإداري</td><td>التوقيع : ....................</td></tr>
                   <tr><td class="sig-title">تنسيق الإداريين والقانونيين</td><td>التوقيع : ....................</td></tr>
                 </table>
-
                 <table class="sig-left-tbl">
                   <tr><td class="approve-hdr">${escapeHtml(a1.label || "يعتمد ،،،")}</td></tr>
                   <tr><td class="approve-sub">${escapeHtml(a1.title || "مدير عام الإدارة")}</td></tr>
@@ -1136,10 +1569,7 @@
 
       const win = window.open("", "_blank");
       win.document.write(`<!DOCTYPE html>
-<html dir="rtl" lang="ar">
-<head>
-<meta charset="utf-8">
-<title>مستخرج أمر إداري</title>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>مستخرج أمر إداري</title>
 <style>
   @page { size: A4; margin: 6mm; }
   * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
@@ -1166,10 +1596,7 @@
   .approve-hdr, .approve-sub { background: #e8eef5; }
   .approve-space { height: 42px; }
   .cut { border: none; border-top: 1px dashed #666; margin: 4px 0; }
-</style>
-</head>
-<body>${pages}<script>window.print();<\/script></body>
-</html>`);
+</style></head><body>${pages}<script>window.print();<\/script></body></html>`);
       win.document.close();
     });
 
