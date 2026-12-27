@@ -184,6 +184,7 @@
       border-radius: 6px;
       cursor: pointer;
       white-space: nowrap;
+      touch-action: manipulation;
     }
     button.btn:hover { opacity: 0.92; }
     .btn-primary { background: var(--primary); }
@@ -302,16 +303,8 @@
       font-weight: bold;
       vertical-align: middle;
     }
-    .emp-box-editor {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .emp-box-actions {
-      display: flex;
-      gap: 4px;
-      justify-content: center;
-    }
+    .emp-box-editor { display: flex; flex-direction: column; gap: 6px; }
+    .emp-box-actions { display: flex; gap: 4px; justify-content: center; }
     .cell-input {
       width: 100%;
       height: 100%;
@@ -439,13 +432,20 @@
       .hdr-sub { font-size: 11px; }
       .hdr-title { font-size: 15px; }
       .hdr-badge { font-size: 10px; padding: 4px 8px; }
+      .view-banner-sub { display: none; }
+      .kpi-card { padding: 10px 12px; }
+      .kpi-val { font-size: 19px; }
       .tab-btn { flex: 1 1 calc(50% - 6px); padding: 9px 8px; font-size: 12px; text-align: center; }
       .toolbar { padding: 8px 10px; }
       .toolbar-group { width: 100%; }
-      #searchInput, #schoolNameInput, #orderFilterInput { width: 100% !important; }
-      .toolbar-group button.btn, .editor-topbar button.btn { flex: 1 1 auto; }
+      #searchInput, #schoolNameInput, #orderFilterInput, #schoolTypeSelect { width: 100% !important; }
+      .toolbar-group button.btn, .editor-topbar button.btn { flex: 1 1 calc(50% - 6px); text-align: center; font-size: 12px; padding: 8px 8px; }
+      .form-grid-wrap { padding: 10px; }
+      .form-card { padding: 14px; }
+      #orderText { min-height: 260px; font-size: 12px; }
       .modal-actions { flex-direction: column; }
       .modal-actions button.btn { width: 100%; }
+      .statusbar { flex-direction: column; gap: 4px; padding: 8px 12px; }
       .toast { left: 10px; right: 10px; bottom: 16px; text-align: center; }
     }
   </style>
@@ -453,7 +453,7 @@
 <body>
   <header>
     <div class="brand-logo-box" title="إدارة الساحل التعليمية">
-      <img class="logo-admin-img" src="logo_admin_right.jpg" alt="لوجو إدارة الساحل التعليمية" />
+      <img class="logo-admin-img" src="logo_admin_right.jpg" alt="لوجو إدارة الساحل التعليمية" onerror="this.style.display='none'" />
     </div>
 
     <div class="hdr-center">
@@ -463,14 +463,14 @@
     </div>
 
     <div class="brand-logo-box" title="الشئون المالية والإدارية">
-      <img class="logo-finance-img" src="logo_finance_left.jpg" alt="لوجو الشئون المالية والإدارية" />
+      <img class="logo-finance-img" src="logo_finance_left.jpg" alt="لوجو الشئون المالية والإدارية" onerror="this.style.display='none'" />
     </div>
   </header>
 
   <div class="view-banner">
     <div class="view-banner-logos">
       <div class="mini-logo" title="إدارة الساحل التعليمية">
-        <img class="logo-admin-img" src="logo_admin_right.jpg" alt="إدارة الساحل" />
+        <img class="logo-admin-img" src="logo_admin_right.jpg" alt="إدارة الساحل" onerror="this.style.display='none'" />
       </div>
       <div>
         <div class="view-banner-title" id="currentViewTitle">واجهة الموظفون والحركات</div>
@@ -478,7 +478,7 @@
       </div>
     </div>
     <div class="mini-logo" title="الشئون المالية والإدارية">
-      <img class="logo-finance-img" src="logo_finance_left.jpg" alt="الشئون المالية والإدارية" />
+      <img class="logo-finance-img" src="logo_finance_left.jpg" alt="الشئون المالية والإدارية" onerror="this.style.display='none'" />
     </div>
   </div>
 
@@ -593,7 +593,7 @@
             </div>
           </div>
           <datalist id="schoolsList"></datalist>
-          <div style="margin-top:20px; display:flex; gap:8px; justify-content:flex-start;">
+          <div style="margin-top:20px; display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-start;">
             <button type="submit" class="btn btn-accent">💾 حفظ الحركة</button>
             <button type="button" class="btn btn-slate" id="btnClearForm">🧹 تفريغ الحقول</button>
           </div>
@@ -760,45 +760,48 @@
         { id: 2,  type: "مدرسة", name: "مدرسة هدي شعراوي" }
       ],
       assignments: [
-        { id: 1,  employee_id: 1,  employee_name: "حسن بيومي عفيفي", orig_job: "سكرتير", orig_school: "مدرسة انصاف سري", orig_days: "الاحد", dest_job: "سكرتير", dest_school: "مدرسة انصاف سري", dest_days: "الاحد", order_no: "", notes: "" },
-        { id: 2,  employee_id: 1,  employee_name: "حسن بيومي عفيفي", orig_job: "سكرتير", orig_school: "مدرسة هدي شعراوي", orig_days: "الثلاثاء", dest_job: "سكرتير", dest_school: "قسم رصيد الاجازات بالديوان", dest_days: "الاثنين + الثلاثاء", order_no: "", notes: "" },
-        { id: 3,  employee_id: 1,  employee_name: "حسن بيومي عفيفي", orig_job: "سكرتير", orig_school: "مدرسة شبرا التجارية", orig_days: "الأربعاء + الخميس", dest_job: "سكرتير", dest_school: "مدرسة هدي شعراوي", dest_days: "الأربعاء", order_no: "", notes: "" },
-        { id: 4,  employee_id: 1,  employee_name: "حسن بيومي عفيفي", orig_job: "سكرتير", orig_school: "مدرسة صلاح الدين ع بنين", orig_days: "الاثنين", dest_job: "مسئول رصيد الاجازات", dest_school: "مدرسة شبرا التجارية", dest_days: "الخميس", order_no: "", notes: "" },
-        { id: 5,  employee_id: 2,  employee_name: "امال محمد متولي", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة الزهراء", orig_days: "الاحد + الاثنين", dest_job: "كاتب", dest_school: "قسم الجزاءات بالديوان", dest_days: "الاحد + الاثنين + الثلاثاء + الأربعاء", order_no: "", notes: "" },
-        { id: 6,  employee_id: 2,  employee_name: "امال محمد متولي", orig_job: "كاتب", orig_school: "قسم الجزاءات بالديوان", orig_days: "الثلاثاء + الأربعاء", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة أم المؤمنين الإعدادية بنات", dest_days: "الخميس", order_no: "", notes: "" },
-        { id: 7,  employee_id: 2,  employee_name: "امال محمد متولي", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة أم المؤمنين الإعدادية بنات", orig_days: "الخميس", dest_job: "", dest_school: "", dest_days: "", order_no: "", notes: "" },
-        { id: 8,  employee_id: 3,  employee_name: "هبه سعيد محمود", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة الرشاد", orig_days: "الاحد + الاثنين", dest_job: "مسئول قسم التعيينات", dest_school: "قسم التعيينات بالديوان", dest_days: "الاحد + الاثنين + الثلاثاء", order_no: "", notes: "" },
-        { id: 9,  employee_id: 3,  employee_name: "هبه سعيد محمود", orig_job: "مسئول قسم التعيينات", orig_school: "قسم التعيينات بالديوان", orig_days: "الثلاثاء + الأربعاء + الخميس", dest_job: "مسئول انهاء الخدمة", dest_school: "قسم انهاء الخدمة بالديوان", dest_days: "الأربعاء + الخميس", order_no: "", notes: "" },
-        { id: 10, employee_id: 4,  employee_name: "هالة عبد العزيز حسين", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة عمار بن ياسر الرسمية لغات", orig_days: "الاحد + الاثنين + الثلاثاء", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة عمار بن ياسر الرسمية لغات", dest_days: "الاحد + الاثنين", order_no: "", notes: "" },
-        { id: 11, employee_id: 4,  employee_name: "هالة عبد العزيز حسين", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة الشهيد هشام صفوت الابتدائية", orig_days: "الأربعاء + الخميس", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة الشهيد هشام صفوت", dest_days: "الثلاثاء", order_no: "", notes: "" },
-        { id: 12, employee_id: 4,  employee_name: "هالة عبد العزيز حسين", orig_job: "", orig_school: "", orig_days: "", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة شبرا الثانوية بنات", dest_days: "الأربعاء", order_no: "", notes: "" },
-        { id: 13, employee_id: 4,  employee_name: "هالة عبد العزيز حسين", orig_job: "", orig_school: "", orig_days: "", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة الرشاد الابتدائية", dest_days: "الخميس", order_no: "", notes: "" },
-        { id: 14, employee_id: 5,  employee_name: "ايمن حسين محمد", orig_job: "مسئول قسم المعاشات", orig_school: "قسم المعاشات بالديوان", orig_days: "جميع أيام الأسبوع", dest_job: "مسئول قسم المعاشات بالديوان", dest_school: "قسم المعاشات", dest_days: "الاحد + الاثنين + الثلاثاء", order_no: "", notes: "" },
-        { id: 15, employee_id: 5,  employee_name: "ايمن حسين محمد", orig_job: "", orig_school: "", orig_days: "", dest_job: "مسئول قسم الكسب غير المشروع بالديوان", dest_school: "قسم الكسب غير المشروع", dest_days: "الأربعاء + الخميس", order_no: "", notes: "" },
-        { id: 16, employee_id: 6,  employee_name: "كريمة سيد سعد", orig_job: "سكرتير", orig_school: "مدرسة راتب الابتدائية", orig_days: "الاحد + الاثنين", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة راتب الابتدائية", dest_days: "الاحد", order_no: "", notes: "" },
-        { id: 17, employee_id: 6,  employee_name: "كريمة سيد سعد", orig_job: "سكرتير", orig_school: "مدرسة احمد حلمي الرسمية لغات", orig_days: "الثلاثاء + الأربعاء", dest_job: "سكرتير", dest_school: "مدرسة احمد عرابي الاعدادية بنين", dest_days: "الاثنين", order_no: "", notes: "" },
-        { id: 18, employee_id: 6,  employee_name: "كريمة سيد سعد", orig_job: "سكرتير", orig_school: "مدرسة ناصر الثانوية بنين", orig_days: "الخميس", dest_job: "سكرتير", dest_school: "مدرسة احمد حلمي الرسمية لغات", dest_days: "الثلاثاء + الأربعاء", order_no: "", notes: "" },
-        { id: 19, employee_id: 6,  employee_name: "كريمة سيد سعد", orig_job: "", orig_school: "", orig_days: "", dest_job: "سكرتير", dest_school: "مدرسة ناصر الثانوية بنين", dest_days: "الخميس", order_no: "", notes: "" },
-        { id: 20, employee_id: 7,  employee_name: "رحاب كمال", orig_job: "امين توريدات", orig_school: "مدرسة الترعة الرسمية لغات", orig_days: "الاحد", dest_job: "امين توريدات", dest_school: "مدرسة الزهراء الرسمية لغات", dest_days: "الاحد", order_no: "", notes: "" },
-        { id: 21, employee_id: 7,  employee_name: "رحاب كمال", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة روض الفرج العسكرية الثانوية بنين", orig_days: "الاثنين", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة روض الفرج العسكرية الثانوية بنين", dest_days: "الاثنين", order_no: "", notes: "" },
-        { id: 22, employee_id: 7,  employee_name: "رحاب كمال", orig_job: "مسئول قسم معاشات رصد", orig_school: "قسم معاشات رصد بالديوان", orig_days: "الثلاثاء", dest_job: "مسئول قسم معاشات رصد", dest_school: "قسم معاشات رصد بالديوان", dest_days: "الثلاثاء", order_no: "", notes: "" },
-        { id: 23, employee_id: 7,  employee_name: "رحاب كمال", orig_job: "سكرتير", orig_school: "مدرسة رابعة العدوية الرسمية لغات", orig_days: "الأربعاء", dest_job: "سكرتير", dest_school: "مدرسة رابعة العدوية الرسمية لغات", dest_days: "الأربعاء", order_no: "", notes: "" },
-        { id: 24, employee_id: 7,  employee_name: "رحاب كمال", orig_job: "سكرتير", orig_school: "مدرسة شبرا الفندقية العسكرية", orig_days: "الخميس", dest_job: "سكرتير", dest_school: "مدرسة شبرا الفندقية العسكرية", dest_days: "الخميس", order_no: "", notes: "" },
-        { id: 25, employee_id: 8,  employee_name: "سعاد محمد عبد النعيم", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة الامل الاعدادي والثانوي", orig_days: "الاحد + الاثنين + الثلاثاء", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة الامل الاعدادي والثانوي", dest_days: "الاحد + الاثنين", order_no: "", notes: "" },
-        { id: 26, employee_id: 8,  employee_name: "سعاد محمد عبد النعيم", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة الامل الابتدائية", orig_days: "الأربعاء + الخميس", dest_job: "سكرتير", dest_school: "مدرسة فريد أبو حديد الإعدادية بنين", dest_days: "الثلاثاء", order_no: "", notes: "" },
-        { id: 27, employee_id: 8,  employee_name: "سعاد محمد عبد النعيم", orig_job: "", orig_school: "", orig_days: "", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة الامل الابتدائية", dest_days: "الأربعاء + الخميس", order_no: "", notes: "" },
-        { id: 28, employee_id: 9,  employee_name: "نصرة راغب معوض", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة جواد حسني الرسمية", orig_days: "الاحد + الاثنين + الثلاثاء", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة جواد حسني الرسمية", dest_days: "الاحد + الاثنين", order_no: "", notes: "" },
-        { id: 29, employee_id: 9,  employee_name: "نصرة راغب معوض", orig_job: "امين توريدات", orig_school: "مدرسة عباس العقاد الرسمية لغات", orig_days: "الأربعاء", dest_job: "كاتب", dest_school: "قسم الماهيات بالديوان", dest_days: "الثلاثاء + الأربعاء", order_no: "", notes: "" },
-        { id: 30, employee_id: 9,  employee_name: "نصرة راغب معوض", orig_job: "امين توريدات", orig_school: "مدرسة عبدالله النديم الابتدائية", orig_days: "الخميس", dest_job: "امين توريدات", dest_school: "مدرسة عباس العقاد الرسمية لغات", dest_days: "الخميس", order_no: "", notes: "" },
-        { id: 31, employee_id: 10, employee_name: "نوال عبده موسى", orig_job: "امين توريدات", orig_school: "مدرسة رابعة العدوية الرسمية لغات", orig_days: "الاحد + الاثنين", dest_job: "امين توريدات", dest_school: "مدرسة رابعة العدوية الرسمية لغات", dest_days: "الاحد", order_no: "", notes: "" },
-        { id: 32, employee_id: 10, employee_name: "نوال عبده موسى", orig_job: "امين توريدات", orig_school: "مدرسة الساحل الابتدائية", orig_days: "الثلاثاء", dest_job: "كاتب", dest_school: "قسم المخازن بالديوان", dest_days: "الاثنين والثلاثاء", order_no: "", notes: "" },
-        { id: 33, employee_id: 10, employee_name: "نوال عبده موسى", orig_job: "امين توريدات", orig_school: "مدرسة ناصر الثانوية بنين", orig_days: "الأربعاء", dest_job: "امين توريدات", dest_school: "مدرسة ناصر الثانوية بنين", dest_days: "الأربعاء", order_no: "", notes: "" },
-        { id: 34, employee_id: 10, employee_name: "نوال عبده موسى", orig_job: "امين توريدات", orig_school: "مدرسة السيدة رقية الابتدائية", orig_days: "الخميس", dest_job: "امين توريدات", dest_school: "مدرسة السيدة رقية الابتدائية", dest_days: "الخميس", order_no: "", notes: "" },
-        { id: 35, employee_id: 11, employee_name: "دعاء يحيي محمد", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة رفعت الرسمية لغات ( اقامت بالعمل امين توريدات فقط ورفضت سكرتير )", orig_days: "الاحد + الاثنين", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة رفعت الرسمية لغات", dest_days: "الاحد + الاثنين", order_no: "", notes: "" },
-        { id: 36, employee_id: 11, employee_name: "دعاء يحيي محمد", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة جواد حسني الرسمية ( لم ينفذ )", orig_days: "الثلاثاء", dest_job: "امين توريدات", dest_school: "مدرسة الساحل الابتدائية", dest_days: "الثلاثاء", order_no: "", notes: "" },
-        { id: 37, employee_id: 11, employee_name: "دعاء يحيي محمد", orig_job: "امين توريدات", orig_school: "مدرسة عباس العقاد الرسمية لغات ( لم ينفذ )", orig_days: "الأربعاء", dest_job: "امين توريدات", dest_school: "مدرسة عباس العقاد الرسمية لغات", dest_days: "الأربعاء", order_no: "", notes: "" },
-        { id: 38, employee_id: 11, employee_name: "دعاء يحيي محمد", orig_job: "امين توريدات", orig_school: "مدرسة عبدالله النديم الابتدائية ( لم ينفذ )", orig_days: "", dest_job: "امين توريدات", dest_school: "مدرسة جلال الدسوقي الابتدائية", dest_days: "الخميس", order_no: "", notes: "" },
-        { id: 39, employee_id: 12, employee_name: "منار عطية", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة محمد فريد الرسمية لغات", orig_days: "الاحد + الاثنين", dest_job: "", dest_school: "", dest_days: "", order_no: "", notes: "طارق بن زياد - الأربعاء" }
+        { id: 1,  employee_id: 1,  employee_name: "حسن بيومي عفيفي", orig_job: "سكرتير", orig_school: "مدرسة انصاف سري", orig_days: "الاحد", dest_job: "سكرتير", dest_school: "مدرسة انصاف سري", dest_days: "الاحد", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 2,  employee_id: 1,  employee_name: "حسن بيومي عفيفي", orig_job: "سكرتير", orig_school: "مدرسة هدي شعراوي", orig_days: "الثلاثاء", dest_job: "سكرتير", dest_school: "قسم رصيد الاجازات بالديوان", dest_days: "الاثنين + الثلاثاء", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 3,  employee_id: 1,  employee_name: "حسن بيومي عفيفي", orig_job: "سكرتير", orig_school: "مدرسة شبرا التجارية", orig_days: "الأربعاء + الخميس", dest_job: "سكرتير", dest_school: "مدرسة هدي شعراوي", dest_days: "الأربعاء", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 4,  employee_id: 1,  employee_name: "حسن بيومي عفيفي", orig_job: "سكرتير", orig_school: "مدرسة صلاح الدين ع بنين", orig_days: "الاثنين", dest_job: "مسئول رصيد الاجازات", dest_school: "مدرسة شبرا التجارية", dest_days: "الخميس", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 5,  employee_id: 2,  employee_name: "امال محمد متولي", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة الزهراء", orig_days: "الاحد + الاثنين", dest_job: "كاتب", dest_school: "قسم الجزاءات بالديوان", dest_days: "الاحد + الاثنين + الثلاثاء + الأربعاء", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 6,  employee_id: 2,  employee_name: "امال محمد متولي", orig_job: "كاتب", orig_school: "قسم الجزاءات بالديوان", orig_days: "الثلاثاء + الأربعاء", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة أم المؤمنين الإعدادية بنات", dest_days: "الخميس", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 7,  employee_id: 2,  employee_name: "امال محمد متولي", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة أم المؤمنين الإعدادية بنات", orig_days: "الخميس", dest_job: "", dest_school: "", dest_days: "", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 8,  employee_id: 3,  employee_name: "هبه سعيد محمود", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة الرشاد", orig_days: "الاحد + الاثنين", dest_job: "مسئول قسم التعيينات", dest_school: "قسم التعيينات بالديوان", dest_days: "الاحد + الاثنين + الثلاثاء", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 9,  employee_id: 3,  employee_name: "هبه سعيد محمود", orig_job: "مسئول قسم التعيينات", orig_school: "قسم التعيينات بالديوان", orig_days: "الثلاثاء + الأربعاء + الخميس", dest_job: "مسئول انهاء الخدمة", dest_school: "قسم انهاء الخدمة بالديوان", dest_days: "الأربعاء + الخميس", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 10, employee_id: 4,  employee_name: "هالة عبد العزيز حسين", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة عمار بن ياسر الرسمية لغات", orig_days: "الاحد + الاثنين + الثلاثاء", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة عمار بن ياسر الرسمية لغات", dest_days: "الاحد + الاثنين", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 11, employee_id: 4,  employee_name: "هالة عبد العزيز حسين", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة الشهيد هشام صفوت الابتدائية", orig_days: "الأربعاء + الخميس", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة الشهيد هشام صفوت", dest_days: "الثلاثاء", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 12, employee_id: 4,  employee_name: "هالة عبد العزيز حسين", orig_job: "", orig_school: "", orig_days: "", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة شبرا الثانوية بنات", dest_days: "الأربعاء", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 13, employee_id: 4,  employee_name: "هالة عبد العزيز حسين", orig_job: "", orig_school: "", orig_days: "", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة الرشاد الابتدائية", dest_days: "الخميس", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 14, employee_id: 5,  employee_name: "ايمن حسين محمد", orig_job: "مسئول قسم المعاشات", orig_school: "قسم المعاشات بالديوان", orig_days: "جميع أيام الأسبوع", dest_job: "مسئول قسم المعاشات بالديوان", dest_school: "قسم المعاشات", dest_days: "الاحد + الاثنين + الثلاثاء", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 15, employee_id: 5,  employee_name: "ايمن حسين محمد", orig_job: "", orig_school: "", orig_days: "", dest_job: "مسئول قسم الكسب غير المشروع بالديوان", dest_school: "قسم الكسب غير المشروع", dest_days: "الأربعاء + الخميس", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 16, employee_id: 6,  employee_name: "كريمة سيد سعد", orig_job: "سكرتير", orig_school: "مدرسة راتب الابتدائية", orig_days: "الاحد + الاثنين", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة راتب الابتدائية", dest_days: "الاحد", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 17, employee_id: 6,  employee_name: "كريمة سيد سعد", orig_job: "سكرتير", orig_school: "مدرسة احمد حلمي الرسمية لغات", orig_days: "الثلاثاء + الأربعاء", dest_job: "سكرتير", dest_school: "مدرسة احمد عرابي الاعدادية بنين", dest_days: "الاثنين", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 18, employee_id: 6,  employee_name: "كريمة سيد سعد", orig_job: "سكرتير", orig_school: "مدرسة ناصر الثانوية بنين", orig_days: "الخميس", dest_job: "سكرتير", dest_school: "مدرسة احمد حلمي الرسمية لغات", dest_days: "الثلاثاء + الأربعاء", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 19, employee_id: 6,  employee_name: "كريمة سيد سعد", orig_job: "", orig_school: "", orig_days: "", dest_job: "سكرتير", dest_school: "مدرسة ناصر الثانوية بنين", dest_days: "الخميس", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 20, employee_id: 7,  employee_name: "رحاب كمال", orig_job: "امين توريدات", orig_school: "مدرسة الترعة الرسمية لغات", orig_days: "الاحد", dest_job: "امين توريدات", dest_school: "مدرسة الزهراء الرسمية لغات", dest_days: "الاحد", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 21, employee_id: 7,  employee_name: "رحاب كمال", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة روض الفرج العسكرية الثانوية بنين", orig_days: "الاثنين", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة روض الفرج العسكرية الثانوية بنين", dest_days: "الاثنين", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 22, employee_id: 7,  employee_name: "رحاب كمال", orig_job: "مسئول قسم معاشات رصد", orig_school: "قسم معاشات رصد بالديوان", orig_days: "الثلاثاء", dest_job: "مسئول قسم معاشات رصد", dest_school: "قسم معاشات رصد بالديوان", dest_days: "الثلاثاء", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 23, employee_id: 7,  employee_name: "رحاب كمال", orig_job: "سكرتير", orig_school: "مدرسة رابعة العدوية الرسمية لغات", orig_days: "الأربعاء", dest_job: "سكرتير", dest_school: "مدرسة رابعة العدوية الرسمية لغات", dest_days: "الأربعاء", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 24, employee_id: 7,  employee_name: "رحاب كمال", orig_job: "سكرتير", orig_school: "مدرسة شبرا الفندقية العسكرية", orig_days: "الخميس", dest_job: "سكرتير", dest_school: "مدرسة شبرا الفندقية العسكرية", dest_days: "الخميس", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 25, employee_id: 8,  employee_name: "سعاد محمد عبد النعيم", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة الامل الاعدادي والثانوي", orig_days: "الاحد + الاثنين + الثلاثاء", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة الامل الاعدادي والثانوي", dest_days: "الاحد + الاثنين", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 26, employee_id: 8,  employee_name: "سعاد محمد عبد النعيم", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة الامل الابتدائية", orig_days: "الأربعاء + الخميس", dest_job: "سكرتير", dest_school: "مدرسة فريد أبو حديد الإعدادية بنين", dest_days: "الثلاثاء", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 27, employee_id: 8,  employee_name: "سعاد محمد عبد النعيم", orig_job: "", orig_school: "", orig_days: "", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة الامل الابتدائية", dest_days: "الأربعاء + الخميس", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 28, employee_id: 9,  employee_name: "نصرة راغب معوض", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة جواد حسني الرسمية", orig_days: "الاحد + الاثنين + الثلاثاء", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة جواد حسني الرسمية", dest_days: "الاحد + الاثنين", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 29, employee_id: 9,  employee_name: "نصرة راغب معوض", orig_job: "امين توريدات", orig_school: "مدرسة عباس العقاد الرسمية لغات", orig_days: "الأربعاء", dest_job: "كاتب", dest_school: "قسم الماهيات بالديوان", dest_days: "الثلاثاء + الأربعاء", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 30, employee_id: 9,  employee_name: "نصرة راغب معوض", orig_job: "امين توريدات", orig_school: "مدرسة عبدالله النديم الابتدائية", orig_days: "الخميس", dest_job: "امين توريدات", dest_school: "مدرسة عباس العقاد الرسمية لغات", dest_days: "الخميس", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 31, employee_id: 10, employee_name: "نوال عبده موسى", orig_job: "امين توريدات", orig_school: "مدرسة رابعة العدوية الرسمية لغات", orig_days: "الاحد + الاثنين", dest_job: "امين توريدات", dest_school: "مدرسة رابعة العدوية الرسمية لغات", dest_days: "الاحد", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 32, employee_id: 10, employee_name: "نوال عبده موسى", orig_job: "امين توريدات", orig_school: "مدرسة الساحل الابتدائية", orig_days: "الثلاثاء", dest_job: "كاتب", dest_school: "قسم المخازن بالديوان", dest_days: "الاثنين والثلاثاء", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 33, employee_id: 10, employee_name: "نوال عبده موسى", orig_job: "امين توريدات", orig_school: "مدرسة ناصر الثانوية بنين", orig_days: "الأربعاء", dest_job: "امين توريدات", dest_school: "مدرسة ناصر الثانوية بنين", dest_days: "الأربعاء", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 34, employee_id: 10, employee_name: "نوال عبده موسى", orig_job: "امين توريدات", orig_school: "مدرسة السيدة رقية الابتدائية", orig_days: "الخميس", dest_job: "امين توريدات", dest_school: "مدرسة السيدة رقية الابتدائية", dest_days: "الخميس", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 35, employee_id: 11, employee_name: "دعاء يحيي محمد", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة رفعت الرسمية لغات ( اقامت بالعمل امين توريدات فقط ورفضت سكرتير )", orig_days: "الاحد + الاثنين", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة رفعت الرسمية لغات", dest_days: "الاحد + الاثنين", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 36, employee_id: 11, employee_name: "دعاء يحيي محمد", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة جواد حسني الرسمية ( لم ينفذ )", orig_days: "الثلاثاء", dest_job: "امين توريدات", dest_school: "مدرسة الساحل الابتدائية", dest_days: "الثلاثاء", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 37, employee_id: 11, employee_name: "دعاء يحيي محمد", orig_job: "امين توريدات", orig_school: "مدرسة عباس العقاد الرسمية لغات ( لم ينفذ )", orig_days: "الأربعاء", dest_job: "امين توريدات", dest_school: "مدرسة عباس العقاد الرسمية لغات", dest_days: "الأربعاء", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 38, employee_id: 11, employee_name: "دعاء يحيي محمد", orig_job: "امين توريدات", orig_school: "مدرسة عبدالله النديم الابتدائية ( لم ينفذ )", orig_days: "", dest_job: "امين توريدات", dest_school: "مدرسة جلال الدسوقي الابتدائية", dest_days: "الخميس", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 39, employee_id: 12, employee_name: "منار عطية", orig_job: "سكرتير + امين توريدات", orig_school: "مدرسة محمد فريد الرسمية لغات", orig_days: "الاحد + الاثنين", dest_job: "سكرتير + امين توريدات", dest_school: "مدرسة محمد فريد الرسمية لغات", dest_days: "الاحد + الاثنين", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 40, employee_id: 12, employee_name: "منار عطية", orig_job: "سكرتير", orig_school: "مدرسة طارق بن زياد الرسمية لغات", orig_days: "الثلاثاء", dest_job: "سكرتير", dest_school: "مدرسة طارق بن زياد الرسمية لغات", dest_days: "الثلاثاء + الأربعاء", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 41, employee_id: 12, employee_name: "منار عطية", orig_job: "سكرتير", orig_school: "مدرسة رفعت الرسمية لغات", orig_days: "الأربعاء", dest_job: "مدرسة الإشراف", dest_school: "مدرسة الإشراف", dest_days: "الخميس", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" },
+        { id: 42, employee_id: 12, employee_name: "منار عطية", orig_job: "سكرتير", orig_school: "مدرسة الإشراف", orig_days: "الخميس", dest_job: "", dest_school: "", dest_days: "", order_no: "", notes: "لصالح العمل ولسد العجز ولحين صدور تعليمات أخرى" }
       ],
       approvals: [
         { order: 1, title: "مدير الشئون المالية والإدارية", label: "" },
@@ -826,12 +829,11 @@
     let selectedSchoolId = null;
     let currentFilteredAssignments = [];
 
-    // حالة وضع التعديل (مجموعات الموظفين في مربعات كبيرة)
     let editorState = {
       active: false,
-      mode: "all", // "single" | "all"
+      mode: "all",
       targetEmployee: "",
-      groups: [], // [{ name: "", items: [{...}] }]
+      groups: [],
       dirty: false
     };
 
@@ -842,7 +844,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
     }
 
     function nextId(arr) { return arr.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1; }
@@ -976,7 +978,6 @@
       renderSchools();
     }
 
-    /* ---------------- وضع التعديل (الأسماء المكررة في مربع كبير مدمج) ---------------- */
     function updateDirtyBadge() {
       document.getElementById("editorDirtyBadge").style.display = editorState.dirty ? "inline-block" : "none";
     }
@@ -988,9 +989,7 @@
           const found = state.assignments.find(a => a.id === selectedAssignId);
           empName = found ? found.employee_name : "";
         }
-        if (!empName) {
-          return showToast("اختر موظفًا من الجدول أولًا لتعديله.");
-        }
+        if (!empName) return showToast("اختر موظفًا من الجدول أولًا لتعديله.");
         editorState.mode = "single";
         editorState.targetEmployee = empName;
         const rows = state.assignments.filter(a => (a.employee_name || "").trim() === empName.trim());
@@ -1095,9 +1094,7 @@
           const rIdx = Number(btn.dataset.delR);
           const g = editorState.groups[gIdx];
           g.items.splice(rIdx, 1);
-          if (!g.items.length) {
-            editorState.groups.splice(gIdx, 1);
-          }
+          if (!g.items.length) editorState.groups.splice(gIdx, 1);
           editorState.dirty = true;
           updateDirtyBadge();
           renderEditorTable();
@@ -1123,7 +1120,6 @@
         });
       });
 
-      // إضافة أي مدرسة أو جهة جديدة تلقائيًا إلى الدليل
       flattened.forEach(r => {
         [r.orig_school, r.dest_school].forEach(sch => {
           const s = String(sch || "").trim();
@@ -1183,10 +1179,7 @@
     document.getElementById("btnSaveEdits").addEventListener("click", saveEditorChanges);
 
     document.getElementById("btnBackToMain").addEventListener("click", () => {
-      if (!editorState.dirty) {
-        exitEditorToMain();
-        return;
-      }
+      if (!editorState.dirty) return exitEditorToMain();
       openConfirmModal();
     });
 
@@ -1204,7 +1197,6 @@
 
     document.getElementById("modalCancelBtn").addEventListener("click", closeConfirmModal);
 
-    // اختصار Ctrl + S / Cmd + S لحفظ التعديلات
     window.addEventListener("keydown", e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
         if (editorState.active) {
@@ -1214,7 +1206,6 @@
       }
     });
 
-    /* ---------------- باقي الوظائف ---------------- */
     function copyTSV(headers, rows) {
       if (!rows.length) return showToast("لا توجد بيانات لنسخها.");
       const clean = v => String(v ?? "").replace(/[\t\r\n]+/g, " ").trim();
@@ -1453,6 +1444,88 @@
       return [...map.values()];
     }
 
+    function buildOrderPagesHtml(emps, orderNo) {
+      const a1 = (state.approvals && state.approvals[1]) || { label: "يعتمد ،،،", title: "مدير عام الإدارة" };
+      const pairs = [];
+      for (let i = 0; i < emps.length; i += 2) pairs.push(emps.slice(i, i + 2));
+
+      return pairs.map((pair, pIdx) => {
+        const isLast = pIdx === pairs.length - 1;
+        const cards = pair.map((emp, idx) => {
+          const moves = [...emp.moves];
+          while (moves.length < 5) moves.push(["", "", "", "", "", ""]);
+          const trs = moves.map((m, mIdx) => mIdx === 0
+            ? `<tr>
+                <td rowspan="${moves.length}" style="font-weight:bold;border:1px solid #0f2942;padding:2px;">${idx + 1}</td>
+                <td rowspan="${moves.length}" style="font-weight:bold;border:1px solid #0f2942;padding:2px;">${escapeHtml(emp.name)}</td>
+                <td style="border:1px solid #0f2942;padding:2px;">${escapeHtml(m[0])}</td>
+                <td style="border:1px solid #0f2942;padding:2px;">${escapeHtml(m[1])}</td>
+                <td style="font-weight:bold;border:1px solid #0f2942;padding:2px;">${escapeHtml(m[2])}</td>
+                <td style="border:1px solid #0f2942;padding:2px;">${escapeHtml(m[3])}</td>
+                <td style="border:1px solid #0f2942;padding:2px;">${escapeHtml(m[4])}</td>
+                <td style="font-weight:bold;border:1px solid #0f2942;padding:2px;">${escapeHtml(m[5])}</td>
+                <td rowspan="${moves.length}" style="font-weight:bold;border:1px solid #0f2942;padding:2px;">${escapeHtml(emp.notes)}</td>
+              </tr>`
+            : `<tr>
+                <td style="border:1px solid #0f2942;padding:2px;">${escapeHtml(m[0])}</td>
+                <td style="border:1px solid #0f2942;padding:2px;">${escapeHtml(m[1])}</td>
+                <td style="font-weight:bold;border:1px solid #0f2942;padding:2px;">${escapeHtml(m[2])}</td>
+                <td style="border:1px solid #0f2942;padding:2px;">${escapeHtml(m[3])}</td>
+                <td style="border:1px solid #0f2942;padding:2px;">${escapeHtml(m[4])}</td>
+                <td style="font-weight:bold;border:1px solid #0f2942;padding:2px;">${escapeHtml(m[5])}</td>
+              </tr>`
+          ).join("");
+
+          return `
+            <div style="border:1px solid #1b365d;padding:5px;margin-bottom:6px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;">
+              <div style="background:#1b365d;color:#fff;border-bottom:3px solid #d4af37;display:flex;align-items:center;justify-content:space-between;padding:4px 10px;">
+                <div style="width:60px;height:48px;background:#fff;border:1px solid #d4af37;border-radius:4px;padding:2px;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="${ADMIN_LOGO_SRC}" alt="إدارة الساحل التعليمية" onerror="this.parentElement.style.display='none'" style="width:100%;height:100%;object-fit:contain;"/></div>
+                <div style="text-align:center;font-size:10.5px;font-weight:bold;line-height:1.3;">
+                  <div>محافظة القاهرة</div><div>إدارة الساحل التعليمية</div>
+                  <div>الشئون المالية والإدارية</div><div>تنسيق العمال والإداريين والقانونيين</div>
+                </div>
+                <div style="width:60px;height:48px;background:#fff;border:1px solid #d4af37;border-radius:4px;padding:2px;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="${FINANCE_LOGO_SRC}" alt="الشئون المالية والإدارية" onerror="this.parentElement.style.display='none'" style="width:100%;height:100%;object-fit:contain;"/></div>
+              </div>
+              <div style="background:#1b365d;color:#fff;text-align:center;font-size:11.5px;font-weight:bold;padding:3px;margin-top:3px;">مستخرج أمر إداري ( تنفيذ حركة )</div>
+              <div style="background:#e8eef5;border:1px solid #1b365d;text-align:center;font-size:9.5px;font-weight:bold;padding:2.5px;">رقم الأمر: (&nbsp; ${escapeHtml(emp.order_no || orderNo || "      ")} &nbsp;) &nbsp;|&nbsp; بتاريخ: &nbsp; / &nbsp; / &nbsp; 2026</div>
+              <table style="width:100%;border-collapse:collapse;margin-top:3px;font-size:9px;text-align:center;">
+                <thead>
+                  <tr>
+                    <th style="width:4%;background:#1b365d;color:#fff;border:1px solid #0f2942;padding:3px 2px;">م</th>
+                    <th style="width:16%;background:#1b365d;color:#fff;border:1px solid #0f2942;padding:3px 2px;">اسم الموظف</th>
+                    <th style="width:13%;background:#1b365d;color:#fff;border:1px solid #0f2942;padding:3px 2px;">الوظيفة الأصلية</th>
+                    <th style="width:16%;background:#1b365d;color:#fff;border:1px solid #0f2942;padding:3px 2px;">المدرسة الأصلية</th>
+                    <th style="width:5%;background:#1b365d;color:#fff;border:1px solid #0f2942;padding:3px 2px;">أيام</th>
+                    <th style="width:13%;background:#1b365d;color:#fff;border:1px solid #0f2942;padding:3px 2px;">الوظيفة المنتدب إليها</th>
+                    <th style="width:16%;background:#1b365d;color:#fff;border:1px solid #0f2942;padding:3px 2px;">المدرسة المنتدب إليها</th>
+                    <th style="width:5%;background:#1b365d;color:#fff;border:1px solid #0f2942;padding:3px 2px;">أيام</th>
+                    <th style="width:12%;background:#1b365d;color:#fff;border:1px solid #0f2942;padding:3px 2px;">ملاحظات</th>
+                  </tr>
+                </thead>
+                <tbody>${trs}</tbody>
+              </table>
+              <div style="text-align:center;font-size:9px;font-weight:bold;padding:4px 2px;">على جميع الجهات المختصة تنفيذ هذا الأمر كل فيما يخصه، مع إخلاء طرف المذكور من الجهة المنتدب منها ومباشرته العمل بالجهة المنتدب إليها وفقاً للأيام الموضحة أعلاه.</div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px;">
+                <table style="width:62%;border-collapse:collapse;font-size:9px;">
+                  <tr><td style="background:#e8eef5;width:46%;border:1px solid #0f2942;padding:2.5px 5px;text-align:center;font-weight:bold;">مدير الشئون المالية والإدارية</td><td style="border:1px solid #0f2942;padding:2.5px 5px;text-align:center;font-weight:bold;">التوقيع : ....................</td></tr>
+                  <tr><td style="background:#e8eef5;width:46%;border:1px solid #0f2942;padding:2.5px 5px;text-align:center;font-weight:bold;">مدير الموارد البشرية</td><td style="border:1px solid #0f2942;padding:2.5px 5px;text-align:center;font-weight:bold;">التوقيع : ....................</td></tr>
+                  <tr><td style="background:#e8eef5;width:46%;border:1px solid #0f2942;padding:2.5px 5px;text-align:center;font-weight:bold;">مدير الشئون القانونية</td><td style="border:1px solid #0f2942;padding:2.5px 5px;text-align:center;font-weight:bold;">التوقيع : ....................</td></tr>
+                  <tr><td style="background:#e8eef5;width:46%;border:1px solid #0f2942;padding:2.5px 5px;text-align:center;font-weight:bold;">الموجه الأول المالي والإداري</td><td style="border:1px solid #0f2942;padding:2.5px 5px;text-align:center;font-weight:bold;">التوقيع : ....................</td></tr>
+                  <tr><td style="background:#e8eef5;width:46%;border:1px solid #0f2942;padding:2.5px 5px;text-align:center;font-weight:bold;">تنسيق الإداريين والقانونيين</td><td style="border:1px solid #0f2942;padding:2.5px 5px;text-align:center;font-weight:bold;">التوقيع : ....................</td></tr>
+                </table>
+                <table style="width:34%;border-collapse:collapse;border-top:3px solid #d4af37;font-size:9.5px;">
+                  <tr><td style="background:#e8eef5;border:1px solid #0f2942;text-align:center;font-weight:bold;padding:2.5px;">${escapeHtml(a1.label || "يعتمد ،،،")}</td></tr>
+                  <tr><td style="background:#e8eef5;border:1px solid #0f2942;text-align:center;font-weight:bold;padding:2.5px;">${escapeHtml(a1.title || "مدير عام الإدارة")}</td></tr>
+                  <tr><td style="height:36px;border:1px solid #0f2942;"></td></tr>
+                </table>
+              </div>
+            </div>`;
+        }).join("");
+        const breakStyle = !isLast ? "page-break-after:always;" : "";
+        return `<div class="page" style="width:100%;max-width:794px;margin:0 auto;padding:6px;background:#fff;${breakStyle}">${cards}</div>`;
+      }).join("");
+    }
+
     document.getElementById("btnGenerateOrder").addEventListener("click", () => {
       const orderNo = document.getElementById("orderFilterInput").value.trim();
       const emps = getGroupedEmployees(orderNo);
@@ -1502,101 +1575,17 @@
       const orderNo = document.getElementById("orderFilterInput").value.trim();
       const emps = getGroupedEmployees(orderNo);
       if (!emps.length) return showToast("لا توجد بيانات للطباعة.");
-      const a1 = (state.approvals && state.approvals[1]) || { label: "يعتمد ،،،", title: "مدير عام الإدارة" };
-      const pairs = [];
-      for (let i = 0; i < emps.length; i += 2) pairs.push(emps.slice(i, i + 2));
-
-      const pages = pairs.map(pair => {
-        const cards = pair.map((emp, idx) => {
-          const moves = [...emp.moves];
-          while (moves.length < 5) moves.push(["", "", "", "", "", ""]);
-          const trs = moves.map((m, mIdx) => mIdx === 0
-            ? `<tr>
-                <td rowspan="${moves.length}" class="col-m">${idx + 1}</td>
-                <td rowspan="${moves.length}" class="col-name">${escapeHtml(emp.name)}</td>
-                <td>${escapeHtml(m[0])}</td><td>${escapeHtml(m[1])}</td><td class="col-days">${escapeHtml(m[2])}</td>
-                <td>${escapeHtml(m[3])}</td><td>${escapeHtml(m[4])}</td><td class="col-days">${escapeHtml(m[5])}</td>
-                <td rowspan="${moves.length}" class="col-notes">${escapeHtml(emp.notes)}</td>
-              </tr>`
-            : `<tr>
-                <td>${escapeHtml(m[0])}</td><td>${escapeHtml(m[1])}</td><td class="col-days">${escapeHtml(m[2])}</td>
-                <td>${escapeHtml(m[3])}</td><td>${escapeHtml(m[4])}</td><td class="col-days">${escapeHtml(m[5])}</td>
-              </tr>`
-          ).join("");
-
-          return `
-            <div class="order-sheet">
-              <div class="hdr-box">
-                <div class="logo-slot"><img src="${ADMIN_LOGO_SRC}" alt="إدارة الساحل التعليمية"/></div>
-                <div class="hdr-text">
-                  <div>محافظة القاهرة</div><div>إدارة الساحل التعليمية</div>
-                  <div>الشئون المالية والإدارية</div><div>تنسيق العمال والإداريين والقانونيين</div>
-                </div>
-                <div class="logo-slot"><img src="${FINANCE_LOGO_SRC}" alt="الشئون المالية والإدارية"/></div>
-              </div>
-              <div class="title-bar">مستخرج أمر إداري ( تنفيذ حركة )</div>
-              <div class="meta-bar">رقم الأمر: (&nbsp; ${escapeHtml(emp.order_no || orderNo || "      ")} &nbsp;) &nbsp;|&nbsp; بتاريخ: &nbsp; / &nbsp; / &nbsp; 2026</div>
-              <table class="data-tbl">
-                <thead>
-                  <tr>
-                    <th style="width:4%">م</th><th style="width:16%">اسم الموظف</th>
-                    <th style="width:13%">الوظيفة الأصلية</th><th style="width:16%">المدرسة الأصلية</th><th style="width:5%">أيام</th>
-                    <th style="width:13%">الوظيفة المنتدب إليها</th><th style="width:16%">المدرسة المنتدب إليها</th><th style="width:5%">أيام</th>
-                    <th style="width:12%">ملاحظات</th>
-                  </tr>
-                </thead>
-                <tbody>${trs}</tbody>
-              </table>
-              <div class="legal-line">على جميع الجهات المختصة تنفيذ هذا الأمر كل فيما يخصه، مع إخلاء طرف المذكور من الجهة المنتدب منها ومباشرته العمل بالجهة المنتدب إليها وفقاً للأيام الموضحة أعلاه.</div>
-              <div class="footer-sigs">
-                <table class="sig-right-tbl">
-                  <tr><td class="sig-title">مدير الشئون المالية والإدارية</td><td>التوقيع : ....................</td></tr>
-                  <tr><td class="sig-title">مدير الموارد البشرية</td><td>التوقيع : ....................</td></tr>
-                  <tr><td class="sig-title">مدير الشئون القانونية</td><td>التوقيع : ....................</td></tr>
-                  <tr><td class="sig-title">الموجه الأول المالي والإداري</td><td>التوقيع : ....................</td></tr>
-                  <tr><td class="sig-title">تنسيق الإداريين والقانونيين</td><td>التوقيع : ....................</td></tr>
-                </table>
-                <table class="sig-left-tbl">
-                  <tr><td class="approve-hdr">${escapeHtml(a1.label || "يعتمد ،،،")}</td></tr>
-                  <tr><td class="approve-sub">${escapeHtml(a1.title || "مدير عام الإدارة")}</td></tr>
-                  <tr><td class="approve-space"></td></tr>
-                </table>
-              </div>
-            </div>`;
-        }).join('<hr class="cut">');
-        return `<div class="page">${cards}</div>`;
-      }).join("");
+      const pages = buildOrderPagesHtml(emps, orderNo);
 
       const win = window.open("", "_blank");
+      if (!win) return showToast("يرجى السماح بالنوافذ المنبثقة للطباعة.");
       win.document.write(`<!DOCTYPE html>
-<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>مستخرج أمر إداري</title>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>مستخرج أمر إداري</title>
 <style>
-  @page { size: A4; margin: 6mm; }
+  @page { size: A4; margin: 5mm; }
   * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
   body { margin: 0; padding: 0; background: #fff; direction: rtl; }
-  .page { width: 198mm; min-height: 280mm; margin: 0 auto; padding: 4mm; page-break-after: always; display: flex; flex-direction: column; justify-content: space-between; }
-  .order-sheet { border: 1px solid #1b365d; padding: 6px; height: 132mm; display: flex; flex-direction: column; justify-content: space-between; }
-  .hdr-box { background: #1b365d; color: #fff; border-bottom: 3px solid #d4af37; display: flex; align-items: center; justify-content: space-between; padding: 5px 12px; }
-  .logo-slot { width: 66px; height: 52px; background: #fff; border: 1px solid #d4af37; border-radius: 4px; padding: 2px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .logo-slot img { width: 100%; height: 100%; object-fit: contain; }
-  .hdr-text { text-align: center; font-size: 11px; font-weight: bold; line-height: 1.35; }
-  .title-bar { background: #1b365d; color: #fff; text-align: center; font-size: 12px; font-weight: bold; padding: 4px; margin-top: 4px; }
-  .meta-bar { background: #e8eef5; border: 1px solid #1b365d; text-align: center; font-size: 10px; font-weight: bold; padding: 3px; }
-  .data-tbl { width: 100%; border-collapse: collapse; margin-top: 3px; font-size: 9.5px; text-align: center; }
-  .data-tbl th { background: #1b365d; color: #fff; border: 1px solid #0f2942; padding: 4px 2px; }
-  .data-tbl td { border: 1px solid #0f2942; height: 19px; padding: 2px; }
-  .col-m, .col-name, .col-notes, .col-days { font-weight: bold; }
-  .legal-line { text-align: center; font-size: 9.5px; font-weight: bold; padding: 5px 2px; }
-  .footer-sigs { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
-  .sig-right-tbl { width: 62%; border-collapse: collapse; font-size: 9.5px; }
-  .sig-right-tbl td { border: 1px solid #0f2942; padding: 3px 6px; text-align: center; font-weight: bold; }
-  .sig-right-tbl .sig-title { background: #e8eef5; width: 46%; }
-  .sig-left-tbl { width: 34%; border-collapse: collapse; border-top: 3px solid #d4af37; font-size: 10px; }
-  .sig-left-tbl td { border: 1px solid #0f2942; text-align: center; font-weight: bold; padding: 3px; }
-  .approve-hdr, .approve-sub { background: #e8eef5; }
-  .approve-space { height: 42px; }
-  .cut { border: none; border-top: 1px dashed #666; margin: 4px 0; }
-</style></head><body>${pages}<script>window.print();<\/script></body></html>`);
+</style></head><body>${pages}<script>window.onload = function(){ window.print(); };<\/script></body></html>`);
       win.document.close();
     });
 
